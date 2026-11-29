@@ -2,6 +2,7 @@ import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import {
   BurlSideboard,
+  CarpenterAtWork,
   FiveChairs,
   TeakSideboard,
 } from "../_components/visuals";
@@ -30,7 +31,12 @@ const CustomFurniture = () => (
       verb: "mesurer",
       effort: "votre intérieur est mesuré sur place",
       finish: "votre meuble est livré et mis en place chez vous",
-      visual: <TeakSideboard />,
+      visual: (
+        <>
+          <TeakSideboard />
+          <CarpenterAtWork />
+        </>
+      ),
     }}
     services={[
       {

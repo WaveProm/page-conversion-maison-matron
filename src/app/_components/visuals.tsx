@@ -4,6 +4,7 @@ import five_chairs from "../../../public/visuals/5-chaises.jpg";
 import lion_head_sofa from "../../../public/visuals/canape-lions.jpg";
 import scissors_poster from "../../../public/visuals/ciseaux-cuir-poster.jpg";
 import club_armchair from "../../../public/visuals/club-armchair.jpg";
+import carpenter_poster from "../../../public/visuals/ebeniste-atelier-poster.jpg";
 import louis_philippe_sofa from "../../../public/visuals/louis-philippe.jpg";
 import reel_poster from "../../../public/visuals/maison-matron-reel-poster.jpg";
 import sewing_beads_poster from "../../../public/visuals/sewing-beads-poster.jpg";
@@ -239,6 +240,16 @@ export const SewingBeads = () => (
       src="/visuals/sewing-beads.mp4"
       poster={sewing_beads_poster}
       label="Gros plan des mains d'une couturière qui coud, à l'aiguille, des perles et des paillettes sur un tissu gris."
+    />
+  </figure>
+);
+
+export const CarpenterAtWork = () => (
+  <figure>
+    <AutoplayVideo
+      src="/visuals/ebeniste-atelier.mp4"
+      poster={carpenter_poster}
+      label="Dans la pénombre d'un atelier, la main d'un ébéniste, à contre-jour devant une fenêtre, travaille le bois d'un grand cadre cintré posé sur l'établi."
     />
   </figure>
 );

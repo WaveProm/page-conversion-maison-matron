@@ -2,6 +2,7 @@ import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
+  CarpenterAtWork,
   FiveChairs,
   LouisPhilippeSofa,
   MarquetryChest,
@@ -40,7 +41,12 @@ const FurnitureRestoration = () => (
           dommages liés à une infiltration.
         </Proof>
       ),
-      visual: <LouisPhilippeSofa />,
+      visual: (
+        <>
+          <LouisPhilippeSofa />
+          <CarpenterAtWork />
+        </>
+      ),
     }}
     services={[
       {
