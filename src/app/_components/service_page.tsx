@@ -14,7 +14,6 @@ import {
   Hero,
   HeroClose,
   HeroFigures,
-  HeroLead,
   HeroOvertitle,
   HeroQuote,
   HeroTitle,
@@ -102,9 +101,6 @@ export const ServicePage = ({
       <Hero video={hero.visual}>
         <HeroOvertitle>{hero.artisan} depuis 4 générations</HeroOvertitle>
         <HeroTitle>{hero.title} à Genève et Vaud, depuis 1921</HeroTitle>
-        <HeroLead>
-          {hero.piece} à la main, {hero.material}
-        </HeroLead>
         <HeroFigures />
         <HeroClose>
           <HeroQuote>
