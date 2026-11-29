@@ -31,11 +31,20 @@ const LegalNotice = () => (
       identifiants enregistrés dans des cookies. Vous pouvez refuser les cookies
       en paramétrant votre navigateur.
     </p>
+    <p>
+      Si vous arrivez par une annonce ou par un lien de campagne, nous
+      conservons l'identifiant du clic publicitaire et les paramètres de
+      campagne de ce lien dans un cookie du site, pendant 90 jours. Le
+      formulaire les joint à votre demande, avec le nom de la page d'où vous
+      l'envoyez.
+    </p>
     <h2 className="underline">Finalités</h2>
     <p>
       Ces données servent à répondre à votre demande et à en assurer le suivi, à
       protéger le formulaire contre les abus, à établir des statistiques de
-      fréquentation et à mesurer l'efficacité de nos publicités.
+      fréquentation et à mesurer l'efficacité de nos publicités. L'identifiant
+      du clic et les paramètres de campagne nous indiquent quelle annonce a
+      amené votre demande.
     </p>
     <h2 className="underline">Destinataires</h2>
     <p>
@@ -44,13 +53,37 @@ const LegalNotice = () => (
       protection du formulaire. Certaines données sont également transmises à
       des plateformes publicitaires.
     </p>
+    <p>
+      Notre gestion de la relation client repose sur GoHighLevel. Pour chaque
+      demande, GoHighLevel reçoit vos prénom, nom, e-mail, téléphone et code
+      postal, votre message et le nom de la page d'où vous l'envoyez. Il reçoit
+      aussi, le cas échéant, l'identifiant du clic publicitaire et les
+      paramètres de campagne. Nous y enregistrons et suivons votre demande.
+    </p>
+    <p>
+      Parmi les plateformes publicitaires, nous utilisons Google Ads. Le site
+      charge le Google tag, qui dépose ses propres cookies. À chaque page vue,
+      il transmet à Google l'adresse et le titre de la page, des informations
+      sur votre navigateur, votre adresse IP et, si vous venez d'une annonce
+      Google, l'identifiant de votre clic. Google Ads s'en sert pour mesurer les
+      appels qu'amènent nos annonces et pour constituer des audiences
+      publicitaires.
+    </p>
+    <p>
+      Si vous venez d'une annonce Google, le numéro affiché sur le site peut
+      être remplacé par un numéro de renvoi de Google. Votre appel passe alors
+      par Google, qui en enregistre la date, la durée et l'indicatif de
+      l'appelant, pour le compter comme une conversion.
+    </p>
     <h2 className="underline">Communication à l'étranger</h2>
     <p>
       Ces destinataires peuvent traiter des données hors de Suisse, notamment
-      dans l'Union européenne et aux États-Unis. Ces communications reposent sur
-      une décision d'adéquation du Conseil fédéral ou, à défaut, sur des
-      garanties contractuelles reconnues, telles que des clauses contractuelles
-      types.
+      dans l'Union européenne et aux États-Unis. GoHighLevel traite les données
+      de notre gestion de la relation client aux États-Unis. Google traite les
+      données de Google Ads notamment aux États-Unis. Ces communications
+      reposent sur une décision d'adéquation du Conseil fédéral ou, à défaut,
+      sur des garanties contractuelles reconnues, telles que des clauses
+      contractuelles types.
     </p>
   </main>
 );
