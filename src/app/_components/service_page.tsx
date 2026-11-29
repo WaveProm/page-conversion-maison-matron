@@ -156,7 +156,7 @@ export const ServicePage = ({
             {benefits.proof && (
               <>
                 {benefits.proof}
-                <SectionSeparator in_section />
+                <hr className="my-8 border-gray-300" />
               </>
             )}
             <BulletList>
