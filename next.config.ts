@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [90],
   },
+  redirects: async () => [
+    { source: "/stores-sur-mesure", destination: "/", permanent: false },
+  ],
   headers: async () => [
     {
       source: "/maison-matron.vcf",

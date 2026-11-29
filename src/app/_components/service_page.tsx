@@ -113,7 +113,7 @@ export const ServicePage = ({
         </HeroClose>
       </Hero>
 
-      <Watermarked>
+      <Watermarked contrasted>
         <div className="page-width flex flex-col gap-24 py-12 lg:gap-32 lg:py-16 [&_:is(p,li):not(.font-display)]:text-gray-600">
           <CenteredSection>
             <SectionTitle>
