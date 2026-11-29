@@ -3,8 +3,8 @@ import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
   FiveChairs,
+  LouisPhilippeSofa,
   MarquetryChest,
-  WalnutSecretary,
 } from "../_components/visuals";
 
 export const metadata = landing_metadata({
@@ -37,7 +37,7 @@ const FurnitureRestoration = () => (
     }}
     services={[
       {
-        visual: { side: <WalnutSecretary /> },
+        visual: { stacked: <LouisPhilippeSofa /> },
         title: "Des meubles anciens solides, et beaux à nouveau",
         proof: (
           <Proof by="Sebastien">

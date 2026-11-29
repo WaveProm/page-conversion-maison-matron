@@ -183,7 +183,7 @@ export const ServicePage = ({
                 </FabricsSection>
               ) : (
                 <VisualSection
-                  visual={{ side: source.visual }}
+                  visual={{ stacked: source.visual }}
                   action={actions}
                 >
                   <SectionTitle>
