@@ -44,7 +44,7 @@ type service_block = {
 
 type source =
   | { kind: "fabrics"; visual?: ReactNode; materials?: string }
-  | { kind: "chairmaker"; visual?: ReactNode; title?: string };
+  | { kind: "chairmaker"; visual: ReactNode; title?: string };
 
 type service_page_props = {
   path: service_page_path;
@@ -175,11 +175,7 @@ export const ServicePage = ({
                 </FabricsSection>
               ) : (
                 <VisualSection
-                  visual={
-                    source.visual === undefined
-                      ? undefined
-                      : { stacked: source.visual }
-                  }
+                  visual={{ stacked: source.visual }}
                   action={actions}
                 >
                   <SectionTitle>
