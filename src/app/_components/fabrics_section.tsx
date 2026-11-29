@@ -10,7 +10,7 @@ import nobilis_logo from "../../../public/fabric-logos/nobilis.svg";
 import pierre_frey_logo from "../../../public/fabric-logos/pierre-frey.svg";
 import ralph_lauren_logo from "../../../public/fabric-logos/ralph-lauren.svg";
 import { LogoGrid } from "./logo_grid";
-import { SideVisualSection } from "./side_visual_section";
+import { VisualSection } from "./visual_section";
 
 type fabrics_section_props = {
   visual?: ReactNode;
@@ -18,13 +18,8 @@ type fabrics_section_props = {
   children: ReactNode;
 };
 
-export const FabricsSection = ({
-  visual,
-  action,
-  children,
-}: fabrics_section_props) => (
-  <SideVisualSection visual={visual} action={action}>
-    {children}
+const FabricHouses = () => (
+  <>
     <LogoGrid>
       <Image
         src={hermes_logo}
@@ -69,5 +64,24 @@ export const FabricsSection = ({
       />
     </LogoGrid>
     <p className="italic">Et tant d'autres…</p>
-  </SideVisualSection>
+  </>
 );
+
+export const FabricsSection = ({
+  visual,
+  action,
+  children,
+}: fabrics_section_props) =>
+  visual === undefined ? (
+    <VisualSection action={action}>
+      {children}
+      <div className="lg:mx-auto lg:w-[560px] lg:max-w-full">
+        <FabricHouses />
+      </div>
+    </VisualSection>
+  ) : (
+    <VisualSection visual={{ side: visual }} action={action}>
+      {children}
+      <FabricHouses />
+    </VisualSection>
+  );

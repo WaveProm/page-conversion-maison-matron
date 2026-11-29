@@ -49,3 +49,9 @@ Edges : `form_id`, `capitalized`, `Verbatim`, `Proof`, `VisualSection`, `Heritag
 | Fact | Owner | Readers | Writer |
 | ---- | ----- | ------- | ------ |
 | aucun état : des composants serveur et deux fonctions pures | - | - | - |
+
+## Amendments
+
+- `hero.visual` est optionnel : /restauration-meubles n'a pas encore le visuel de son hero.
+- `FabricsSection` sans visuel tient ses neuf logos dans un bloc de 560 px dès `lg` : dans le modèle centré, la grille prenait toute la largeur de la colonne une fois ses images chargées.
+- `Verbatim` écrit son astérisque `{"*"}` : une ligne de JSX qui commence par `*` fait échouer `check:comments`.

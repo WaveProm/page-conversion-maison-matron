@@ -4,9 +4,9 @@ import archival_photo from "../../../public/visuals/archival-photo-man-leading-h
 import { SideVisualSection } from "./side_visual_section";
 import { Caption, SectionSubtitle, SectionTitle } from "./typography";
 
-type heritage_section_props = { action: ReactNode };
+type heritage_section_props = { action: ReactNode; proof?: ReactNode };
 
-export const HeritageSection = ({ action }: heritage_section_props) => (
+export const HeritageSection = ({ action, proof }: heritage_section_props) => (
   <SideVisualSection
     visual={
       <figure>
@@ -22,6 +22,7 @@ export const HeritageSection = ({ action }: heritage_section_props) => (
     action={action}
   >
     <SectionTitle>Maison Matron, artisan depuis 4 générations</SectionTitle>
+    {proof}
     <p>
       Depuis plus d'un siècle, notre savoir-faire façonne des objets, travaillés
       à la main et habillés des plus beaux tissus.
