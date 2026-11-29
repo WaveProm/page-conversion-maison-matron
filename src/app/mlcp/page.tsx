@@ -59,6 +59,9 @@ const LegalNotice = () => (
       postal, votre message et le nom de la page d'où vous l'envoyez. Il reçoit
       aussi, le cas échéant, l'identifiant du clic publicitaire et les
       paramètres de campagne. Nous y enregistrons et suivons votre demande.
+      Grâce à l'identifiant du clic qu'il garde, GoHighLevel renvoie votre
+      demande à Google Ads comme une conversion, pour mesurer quelles annonces
+      amènent des demandes.
     </p>
     <p>
       Parmi les plateformes publicitaires, nous utilisons Google Ads. Le site
