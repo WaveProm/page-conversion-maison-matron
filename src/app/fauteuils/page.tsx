@@ -1,11 +1,7 @@
 import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
-import {
-  FiveChairs,
-  MaisonMatronHero,
-  MaisonMatronReel,
-} from "../_components/visuals";
+import { FiveChairs, MaisonMatronHero } from "../_components/visuals";
 
 export const metadata = landing_metadata({
   pathname: "/fauteuils",
@@ -49,7 +45,7 @@ const ArmchairsAndChairs = () => (
         work: "restaurent et regarnissent chaque fauteuil et chaque chaise, du Voltaire au Louis XV",
       },
     ]}
-    sources={[{ kind: "fabrics", visual: <MaisonMatronReel /> }]}
+    sources={[{ kind: "fabrics" }]}
     process={{
       project: "fauteuils ou de chaises",
       material: "Un tissu",
