@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { form_id, type service_page_path } from "@/lib/service_path";
+import { form_id, type service_path } from "@/lib/service_path";
 import { structured_data_json } from "@/lib/structured_data";
 import { capitalized } from "@/lib/utils";
 import { BookingSection } from "./booking_section";
@@ -47,13 +47,14 @@ type source =
   | { kind: "chairmaker"; visual: ReactNode; title?: string };
 
 type service_page_props = {
-  path: service_page_path;
+  path: service_path;
+  asks_project?: boolean;
   hero: {
     visual?: ReactNode;
     artisan: string;
     title: string;
-    piece: string;
-    material: string;
+    piece?: string;
+    material?: string;
   };
   desire: { work: string; finish: string };
   benefits: {
@@ -64,7 +65,7 @@ type service_page_props = {
     proof?: ReactNode;
     visual: ReactNode;
   };
-  services: service_block[];
+  services?: service_block[];
   sources: source[];
   process: {
     anchor?: string;
@@ -86,6 +87,7 @@ type service_page_props = {
 
 export const ServicePage = ({
   path,
+  asks_project,
   hero,
   desire,
   benefits,
@@ -114,6 +116,16 @@ export const ServicePage = ({
 
       <Watermarked contrasted>
         <div className="page-width flex flex-col gap-24 py-12 lg:gap-32 lg:py-16 [&_:is(p,li):not(.font-display)]:text-gray-600">
+          {asks_project && (
+            <>
+              <ServicesSection current={path}>
+                <SectionTitle>Quel est votre projet&nbsp;?</SectionTitle>
+              </ServicesSection>
+
+              <SectionSeparator />
+            </>
+          )}
+
           <CenteredSection>
             <SectionTitle>
               Vous cherchez un artisan local pour vous conseiller lors d'une
@@ -280,9 +292,15 @@ export const ServicePage = ({
             </div>
           </BookingSection>
 
-          <SectionSeparator />
+          {!asks_project && (
+            <>
+              <SectionSeparator />
 
-          <ServicesSection current={path} />
+              <ServicesSection current={path}>
+                <SectionTitle>Découvrez nos autres services</SectionTitle>
+              </ServicesSection>
+            </>
+          )}
         </div>
         <Footer backdrop={<RedTreePrint />} />
       </Watermarked>

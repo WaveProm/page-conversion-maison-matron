@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { service_path } from "@/lib/service_path";
 import { ProgressiveBlur } from "./progressive_blur";
-import { SectionTitle } from "./typography";
 
 type service_props = {
   href: service_path;
@@ -40,12 +39,15 @@ const ServiceName = ({ children }: service_copy_props) => (
   </span>
 );
 
-type services_section_props = { current: service_path };
+type services_section_props = { current: service_path; children: ReactNode };
 
-export const ServicesSection = ({ current }: services_section_props) => (
+export const ServicesSection = ({
+  current,
+  children,
+}: services_section_props) => (
   <section className="copy-inset">
     <div className="md:mx-auto md:w-full md:max-w-[600px] lg:max-w-[1100px]">
-      <SectionTitle>Découvrez nos autres services</SectionTitle>
+      {children}
       <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
         <Service
           href="/"
