@@ -44,7 +44,7 @@ type service_block = {
 };
 
 type source =
-  | { kind: "fabrics"; visual?: ReactNode }
+  | { kind: "fabrics"; visual?: ReactNode; materials?: string }
   | { kind: "chairmaker"; visual: ReactNode };
 
 type service_page_props = {
@@ -163,7 +163,9 @@ export const ServicePage = ({
               <SectionSeparator />
               {source.kind === "fabrics" ? (
                 <FabricsSection visual={source.visual} action={actions} on_band>
-                  <SectionTitle>Profitez de milliers de tissus</SectionTitle>
+                  <SectionTitle>
+                    Profitez de milliers de {source.materials ?? "tissus"}
+                  </SectionTitle>
                   <Proof by="Anne-Claude">
                     Une superbe sélection de tissus
                   </Proof>
