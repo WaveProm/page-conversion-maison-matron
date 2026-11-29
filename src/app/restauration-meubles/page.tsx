@@ -44,7 +44,7 @@ const FurnitureRestoration = () => (
         work: "réparent et restaurent chaque meuble ancien, jusqu'au traitement du bois",
       },
     ]}
-    sourcing={{ kind: "chairmaker", visual: <FiveChairs /> }}
+    sources={[{ kind: "chairmaker", visual: <FiveChairs /> }]}
     process={{
       project: "meuble ancien",
       material: "Un meuble ancien",

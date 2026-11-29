@@ -49,7 +49,7 @@ const ArmchairsAndChairs = () => (
         work: "restaurent et regarnissent chaque fauteuil et chaque chaise, du Voltaire au Louis XV",
       },
     ]}
-    sourcing={{ kind: "fabrics", visual: <MaisonMatronReel /> }}
+    sources={[{ kind: "fabrics", visual: <MaisonMatronReel /> }]}
     process={{
       project: "fauteuils ou de chaises",
       material: "Un tissu",

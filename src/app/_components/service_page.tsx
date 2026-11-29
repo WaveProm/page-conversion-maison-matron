@@ -46,7 +46,7 @@ type service_block = {
   work: string;
 };
 
-type sourcing =
+type source =
   | { kind: "fabrics"; visual?: ReactNode }
   | { kind: "chairmaker"; visual: ReactNode };
 
@@ -62,7 +62,7 @@ type service_page_props = {
   desire: { work: string; finish: string };
   benefits: { title: string; verb: string; effort: string; finish: string };
   services: service_block[];
-  sourcing: sourcing;
+  sources: source[];
   process: {
     anchor?: string;
     project: string;
@@ -87,7 +87,7 @@ export const ServicePage = ({
   desire,
   benefits,
   services,
-  sourcing,
+  sources,
   process,
   offer,
 }: service_page_props) => {
@@ -119,6 +119,7 @@ export const ServicePage = ({
             <SectionTitle>
               Vous cherchez un artisan local pour vous conseiller lors d'une
               visite offerte, {desire.work} et {desire.finish}&nbsp;?
+              <br />
               <br />
               Vous êtes bien tombé.
             </SectionTitle>
@@ -168,24 +169,32 @@ export const ServicePage = ({
             </Fragment>
           ))}
 
-          <SectionSeparator />
-
-          {sourcing.kind === "fabrics" ? (
-            <FabricsSection visual={sourcing.visual} action={actions} on_band>
-              <SectionTitle>Profitez de milliers de tissus</SectionTitle>
-              <Proof by="Anne-Claude">Une superbe sélection de tissus</Proof>
-              <p>Nos collections voyagent avec nous jusqu'à chez vous.</p>
-              <p>Ce que vous voulez, nous l'avons.</p>
-            </FabricsSection>
-          ) : (
-            <VisualSection visual={{ side: sourcing.visual }} action={actions}>
-              <SectionTitle>
-                Profitez du dernier chaisier de Suisse
-              </SectionTitle>
-              <p>Nous travaillons avec lui pour chacune de vos chaises.</p>
-              <p>Il les assemble à l'ancienne, dans des bois de Suisse.</p>
-            </VisualSection>
-          )}
+          {sources.map((source) => (
+            <Fragment key={source.kind}>
+              <SectionSeparator />
+              {source.kind === "fabrics" ? (
+                <FabricsSection visual={source.visual} action={actions} on_band>
+                  <SectionTitle>Profitez de milliers de tissus</SectionTitle>
+                  <Proof by="Anne-Claude">
+                    Une superbe sélection de tissus
+                  </Proof>
+                  <p>Nos collections voyagent avec nous jusqu'à chez vous.</p>
+                  <p>Ce que vous voulez, nous l'avons.</p>
+                </FabricsSection>
+              ) : (
+                <VisualSection
+                  visual={{ side: source.visual }}
+                  action={actions}
+                >
+                  <SectionTitle>
+                    Profitez du dernier chaisier de Suisse
+                  </SectionTitle>
+                  <p>Nous travaillons avec lui pour chacune de vos chaises.</p>
+                  <p>Il les assemble à l'ancienne, dans des bois de Suisse.</p>
+                </VisualSection>
+              )}
+            </Fragment>
+          ))}
 
           <SectionSeparator />
 
