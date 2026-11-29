@@ -32,3 +32,7 @@ Edges : `RedTreePrint` dans le `backdrop` de `Footer`, les deux dans `/rideaux-s
 | Fact | Owner | Readers | Writer |
 | ---- | ----- | ------- | ------ |
 | aucun état : trois composants serveur | - | - | - |
+
+## Amendments
+
+- Le voile du footer est à 60 % et non à 50 % comme le hero : le lien de 12 px y tombait à environ 4:1 sur le blanc du tissu.
