@@ -56,32 +56,39 @@ Comment contacter l'atelier ?
 
 ## Pages
 
-- [Accueil](${at_origin("/")}) : La Haute Couture, pour vos meubles. De meuble à pièce de collection, des milliers de tissus et l'expertise offerte chez vous.
+- [Tapissier décorateur](${at_origin("/")}) : Tapissier décorateur à Genève et Vaud, depuis 1921. Vos fauteuils, canapés, meubles et rideaux restaurés et confectionnés par nos tapissiers et nos ébénistes, et l'expertise offerte chez vous.
 
 ## Sommaire de la page d'accueil
 
-- La Haute Couture, pour vos meubles
+- Tapissier décorateur à Genève et Vaud, depuis 1921
   - Artisan tapissier et ébéniste depuis 4 générations
-  - +20'000 pièces
-  - +5'000 clients
-  - « Des conseils avisés, une superbe sélection de tissus et un savoir-faire minutieux. » - Anne-Claude
+  - +20'000 pièces créées
+  - +5'000 clients satisfaits
+  - « Nous recommandons à 200 % cette entreprise familiale. » - Jean-Philippe
 - Votre expertise offerte
-  - Visite chez vous
-  - Évaluation de votre mobilier
-- Vous cherchez la pièce à votre image, or…
-  - La marque décide jusqu'où va votre « sur-mesure ».
-  - L'unique est éclipsé par les collections à la mode.
-  - Le choix des tissus vous est limité.
+  - Zéro engagement
+- Quel est votre projet ?
+  - [Fauteuils et chaises](${at_origin("/fauteuils")})
+  - [Canapés](${at_origin("/canapes")})
+  - [Restauration de meubles](${at_origin("/restauration-meubles")})
+  - [Meubles sur mesure](${at_origin("/sur-mesure")})
+  - [Rideaux sur mesure](${at_origin("/rideaux-sur-mesure")})
+- Vous cherchez un artisan local pour vous conseiller lors d'une visite offerte, refaire vos fauteuils, vos canapés ou vos meubles et confectionner vos rideaux ? Vous êtes bien tombé.
 - Maison Matron, artisan depuis 4 générations
+  - « Ce travail de qualité, chose rare de nos jours. » - Jean-Philippe
   - Depuis plus d'un siècle, notre savoir-faire façonne des objets, travaillés à la main et habillés des plus beaux tissus.
   - Nos tapissiers, ébénistes et courtepointières sont unis par une unique valeur :
   - Ennoblir chaque pièce qui nous est confiée.
-- De meuble à pièce de collection
-  - Nos vastes collections de tissus et notre savoir-faire d'ébéniste transforment vos meubles.
-  - Deux savoir-faire centenaires valorisent vos pièces
-    - Nous travaillons avec le dernier chaisier de Suisse (1908) :
-    - Il assemble chaque chaise à l'ancienne, dans des bois locaux.
+- Votre intérieur refait, sans vous occuper de rien.
+  - « Très bon service, bonne écoute du client, […] livraison conforme aux attentes et travail très propre. » - Santiago
+  - Vous n'avez pas à vous déplacer : vous choisissez tout chez vous.
+  - Vous n'avez rien à porter : vos meubles sont emportés à l'atelier.
+  - Vous n'avez rien à installer : vos meubles sont remis en place et vos rideaux posés chez vous.
+- Profitez du dernier chaisier de Suisse
+  - Nous travaillons avec lui pour chacune de vos chaises.
+  - Il les assemble à l'ancienne, dans des bois de Suisse.
 - Profitez de milliers de tissus
+  - « Une superbe sélection de tissus » - Anne-Claude
   - Nos collections voyagent avec nous jusqu'à chez vous.
   - Ce que vous voulez, nous l'avons.
   - Hermès
@@ -95,26 +102,19 @@ Comment contacter l'atelier ?
   - Casal
   - Et tant d'autres…
 - L'atelier vient à vous, et c'est offert
-  - Quel que soit votre projet, nous venons d'abord en discuter avec vous.
-  - Un tissu doit être vu, touché, jugé à la lumière de chez vous et accordé à votre intérieur.
-  - Nous vous conseillons dans le détail
-    - Les matériaux se choisissent selon la vie passée et future de votre objet.
-  - Nous évaluons votre mobilier
-    - La santé des bois et des matières et ce qui vaut la peine d'être restauré.
-- Le processus & la restitution
-  - Nous prenons en charge le transport de vos pièces dans le plus grand soin.
-  - Nous vous tenons informé durant tout le processus de transformation.
-  - Lorsque les artisans ont terminé, nous fixons avec vous le jour et l'heure de restitution.
-  - Enfin, nous vous dévoilons chaque ouvrage :
-  - unique et à votre image.
-- 4 saisons, 4 privilèges
-  - Chaque saison, nous pensons une offre à la mesure de notre clientèle. La prochaine vous attend.
-- Vous travaillez avec un décorateur d'intérieur ?
-  - C'est parfait.
-  - Nos métiers d'art fonctionnent en symbiose.
-  - Il nous transmet sa vision, nous apportons nos 100 ans d'artisanat.
-  - Nous échangeons directement, vous gardez un seul interlocuteur.
-- Ils nous ont confié leurs pièces
+  - 1. La visite chez vous
+    - Quel que soit votre projet de décoration, nous venons d'abord en discuter avec vous.
+  - 2. Vous choisissez, nous discutons du projet
+    - Un tissu, un cuir ou un bois doit être vu, touché et jugé sur place, dans votre intérieur.
+    - Nous étudions votre intérieur : vos meubles, vos fenêtres, et le travail qui leur convient.
+  - 3. La réalisation à l'atelier
+    - Nos tapissiers, nos ébénistes et nos courtepointières réalisent votre projet à l'atelier, nous vous tenons informé durant tout le processus.
+  - 4. Le retour et la pose chez vous
+    - Lorsque votre projet est prêt, nous fixons avec vous le jour et l'heure de son retour.
+    - Enfin, nous ramenons vos meubles, posons vos rideaux et remettons tout en place :
+    - Votre pièce unique, à votre image, est enfin chez vous.
+- Black Week : 15 % sur tous les tissus, jusqu'au dimanche 6 décembre à 23 h 59
+- Un travail parfait et une famille à votre écoute, 4,7 étoiles sur Google.
   - « Nous recommandons à 200 % cette entreprise familiale qui a rénové notre canapé en cuir acheté il y a 15 ans. L'assise et les dossiers s'étaient affaissés. Les travaux ont été faits dans les règles de l'art. Nous avons récupéré un canapé comme neuf. Un grand merci et bravo pour ce travail de qualité, chose rare de nos jours. » - Jean-Philippe Romand
   - « Ravie du travail réalisé, mon canapé club est redevenu magnifique. Je recommande vivement M. Matron. » - Hans Biler
   - « Je recommande M. Matron, il a restauré mon fauteuil, le travail est parfait. » - Trévis Bontemps
@@ -128,7 +128,8 @@ Comment contacter l'atelier ?
   - « Des conseils avisés, une superbe sélection de tissus et un savoir-faire minutieux. Nous sommes ravis de nos nouvelles chaises et nous ferons sans aucun doute à nouveau appel à M. Matron. » - Anne-Claude Gavin
   - « Nous avons remis 6 chaises de salon pour mettre une nouvelle tapisserie et sommes très satisfaits du résultat. Tissu de qualité, finitions impeccables, livraison dans les (courts) délais et un contact très agréable et professionnel. Nous pouvons recommander Tapissier Matron. » - Stephan Suter
   - « Très satisfaite du “relooking” de mon fauteuil. Il “trône” dans notre salon. Merci ! M. Matron » - Isabelle Vauthy
-- L'atelier vient à vous, c'est offert.
+- Faites-vous plaisir, c'est sans engagement
+  - « N'hésitez pas et prenez rapidement contact avec eux. » - Annick
   - Je réserve ma visite
 `;
 
