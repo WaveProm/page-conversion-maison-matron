@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type side_visual_section_props = {
   children: ReactNode;
   action?: ReactNode;
-  visual?: ReactNode;
+  visual: ReactNode;
 };
 
 export const SideVisualSection = ({
@@ -16,10 +16,7 @@ export const SideVisualSection = ({
       <div className="space-y-4">{children}</div>
       {action && <div className="mt-8 lg:mt-12">{action}</div>}
     </div>
-    <div
-      aria-hidden={visual ? undefined : true}
-      className="empty:aspect-[4/5] empty:bg-ink [&_img]:block [&_img]:h-auto [&_img]:w-full md:mx-4 lg:mx-0 lg:min-w-0 lg:flex-1"
-    >
+    <div className="[&_img]:block [&_img]:h-auto [&_img]:w-full md:mx-4 lg:mx-0 lg:min-w-0 lg:flex-1">
       {visual}
     </div>
   </section>

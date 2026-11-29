@@ -6,25 +6,13 @@ import scissors_poster from "../../../public/visuals/ciseaux-cuir-poster.jpg";
 import club_armchair from "../../../public/visuals/club-armchair.jpg";
 import louis_philippe_sofa from "../../../public/visuals/louis-philippe.jpg";
 import reel_poster from "../../../public/visuals/maison-matron-reel-poster.jpg";
-import copper_curtains from "../../../public/visuals/rideaux-cuivres-salon.jpg";
-import sewing_beads_poster from "../../../public/visuals/sewing-beads-poster.jpg";
 import genoa_velvet from "../../../public/visuals/velours-gene.jpg";
 import voltaire_poster from "../../../public/visuals/voltaire-orbital-macro-poster.jpg";
-import { CrossfadeCycle } from "./crossfade_cycle";
 
 export const MaisonMatronHero = () => (
   <AutoplayVideo
     src="/video/maison-matron-hero.mp4"
     poster="/video/maison-matron-hero-poster.avif"
-    cover
-    eager
-  />
-);
-
-export const OceanView = () => (
-  <AutoplayVideo
-    src="/video/rideaux-sur-mesure-hero.mp4"
-    poster="/video/rideaux-sur-mesure-hero-poster.avif"
     cover
     eager
   />
@@ -111,18 +99,6 @@ export const BlackFloralPrint = () => (
   </figure>
 );
 
-export const TeakSideboard = () => (
-  <figure>
-    <Image
-      src="/visuals/buffet.jpg"
-      width={3000}
-      height={2000}
-      alt="Enfilade en teck, trois tiroirs à gauche et deux portes à droite aux poignées taillées dans le bois, sur quatre pieds fuselés, sur fond blanc."
-      sizes="100vw"
-    />
-  </figure>
-);
-
 export const WalnutSecretary = () => (
   <figure>
     <Image
@@ -155,18 +131,6 @@ export const LionHeadSofa = () => (
   </figure>
 );
 
-export const OxbloodChesterfield = () => (
-  <figure>
-    <Image
-      src="/visuals/canape-chesterfield-cuir.jpg"
-      width={2752}
-      height={1536}
-      alt="Canapé Chesterfield en cuir bordeaux patiné, capitonné sur le dossier, l'assise et la façade, aux accoudoirs roulés bordés de clous, sur un fond de studio gris sombre."
-      sizes="100vw"
-    />
-  </figure>
-);
-
 export const VoltaireOrbitalMacro = () => (
   <figure>
     <AutoplayVideo
@@ -182,54 +146,6 @@ export const ClubArmchair = () => (
     <Image
       src={club_armchair}
       alt="Une femme en tailleur blanc et bottines noires, assise jambes croisées dans un fauteuil club blanc aux accotoirs de bois sombre bordés de clous, sur fond blanc."
-      sizes="100vw"
-    />
-  </figure>
-);
-
-export const VenetianBlindsThroughTheDay = () => (
-  <CrossfadeCycle
-    sources={[
-      "/visuals/stores-venitiens-salon-jour.jpg",
-      "/visuals/stores-venitiens-salon-soir.jpg",
-    ]}
-    still={0}
-    width={3472}
-    height={2304}
-    alt="Un salon aux murs clairs, un canapé en velours bordeaux et une table basse en marbre noir devant une rangée de stores vénitiens en bois foncé, lames fermées : le jour, la lumière passe entre les lames et s'étire au sol ; le soir, les stores luisent d'une lumière chaude."
-    sizes="100vw"
-  />
-);
-
-export const RomanBlindsEvening = () => (
-  <figure>
-    <Image
-      src="/visuals/stores-bateau-salon-soir.jpg"
-      width={3504}
-      height={2336}
-      alt="Un salon aux murs clairs le soir, un canapé arrondi écru sur un tapis à motifs de vagues devant deux grands stores bateau en tissu tissé, baissés, éclairés en haut d'une lumière chaude."
-      sizes="100vw"
-    />
-  </figure>
-);
-
-export const CopperCurtains = () => (
-  <figure>
-    <Image
-      src={copper_curtains}
-      alt="Deux grands rideaux dans un tissu cuivré à motif de chevrons, suspendus à une tringle à œillets sous une charpente apparente, derrière un fauteuil et une table basse en bois."
-      sizes="(min-width: 1024px) 50vw, 100vw"
-    />
-  </figure>
-);
-
-export const TerracottaVelvetCurtains = () => (
-  <figure>
-    <Image
-      src="/visuals/rideaux-velours-terracotta-jardin.jpg"
-      width={3000}
-      height={2000}
-      alt="Deux grands rideaux unis en velours de coton terracotta, tombant du plafond au sol de part et d'autre d'une baie vitrée ouverte sur un jardin verdoyant, dans une pièce vide au sol de terrazzo poli et au mur de lattes de bois sombre."
       sizes="100vw"
     />
   </figure>
@@ -253,16 +169,6 @@ export const CurtainWrappedGifts = () => (
     poster="/video/curtain-wrapped-gifts-poster.jpg"
     cover
   />
-);
-
-export const SewingBeads = () => (
-  <figure>
-    <AutoplayVideo
-      src="/visuals/sewing-beads.mp4"
-      poster={sewing_beads_poster}
-      label="Gros plan des mains d'une couturière qui coud, à l'aiguille, des perles et des paillettes sur un tissu gris."
-    />
-  </figure>
 );
 
 export const ScissorsThroughLeather = () => (
