@@ -4,8 +4,7 @@ export type service_path =
   | "/canapes"
   | "/restauration-meubles"
   | "/sur-mesure"
-  | "/rideaux-sur-mesure"
-  | "/stores-sur-mesure";
+  | "/rideaux-sur-mesure";
 
 export type service_page_path = Exclude<service_path, "/">;
 

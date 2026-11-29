@@ -1,15 +1,25 @@
 import type { ReactNode } from "react";
 
-type verbatim_props = { by: string; children: ReactNode };
+type verbatim_props = {
+  by: string;
+  customer?: "client" | "cliente";
+  children: ReactNode;
+};
 
-export const Verbatim = ({ by, children }: verbatim_props) => (
+export const Verbatim = ({
+  by,
+  customer = "client",
+  children,
+}: verbatim_props) => (
   <>
-    {"*"} « {children} » - {by}, client Maison Matron
+    « {children} » - {by}, {customer} Maison Matron
   </>
 );
 
-export const Proof = ({ by, children }: verbatim_props) => (
+export const Proof = ({ by, customer, children }: verbatim_props) => (
   <p className="text-[15px] leading-[1.45] italic">
-    <Verbatim by={by}>{children}</Verbatim>
+    <Verbatim by={by} customer={customer}>
+      {children}
+    </Verbatim>
   </p>
 );

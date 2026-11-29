@@ -29,12 +29,11 @@ import { type placed_visual, VisualSection } from "./visual_section";
 import { CurtainWrappedGifts, RedTreePrint } from "./visuals";
 import { Watermarked } from "./watermarked";
 
-type actions_props = { tone: "paper" | "secondary"; advice: string };
+type actions_props = { tone: "paper" | "secondary" };
 
-const Actions = ({ tone, advice }: actions_props) => (
+const Actions = ({ tone }: actions_props) => (
   <ExpertiseActions tone={tone}>
-    <CallToActionDetail>Visite chez vous</CallToActionDetail>
-    <CallToActionDetail>{advice}</CallToActionDetail>
+    <CallToActionDetail>Zéro engagement</CallToActionDetail>
   </ExpertiseActions>
 );
 
@@ -53,7 +52,6 @@ type sourcing =
 
 type service_page_props = {
   path: service_page_path;
-  advice: string;
   hero: {
     visual?: ReactNode;
     artisan: string;
@@ -85,7 +83,6 @@ type service_page_props = {
 
 export const ServicePage = ({
   path,
-  advice,
   hero,
   desire,
   benefits,
@@ -94,11 +91,11 @@ export const ServicePage = ({
   process,
   offer,
 }: service_page_props) => {
-  const paper_actions = <Actions tone="paper" advice={advice} />;
-  const actions = <Actions tone="secondary" advice={advice} />;
+  const paper_actions = <Actions tone="paper" />;
+  const actions = <Actions tone="secondary" />;
 
   return (
-    <main>
+    <main className="max-md:[--copy-margin:0px] max-md:[--copy-padding:0.75rem]">
       <Hero video={hero.visual}>
         <HeroOvertitle>{hero.artisan} depuis 4 générations</HeroOvertitle>
         <HeroTitle>{hero.title} à Genève et Vaud, depuis 1921</HeroTitle>
@@ -120,8 +117,10 @@ export const ServicePage = ({
         <div className="page-width flex flex-col gap-24 py-12 lg:gap-32 lg:py-16 [&_:is(p,li):not(.font-display)]:text-gray-600">
           <CenteredSection>
             <SectionTitle>
-              Vous cherchez un seul artisan pour vous conseiller lors d'une
+              Vous cherchez un artisan local pour vous conseiller lors d'une
               visite offerte, {desire.work} et {desire.finish}&nbsp;?
+              <br />
+              Vous êtes bien tombé.
             </SectionTitle>
           </CenteredSection>
 
@@ -172,7 +171,7 @@ export const ServicePage = ({
           <SectionSeparator />
 
           {sourcing.kind === "fabrics" ? (
-            <FabricsSection visual={sourcing.visual} action={actions}>
+            <FabricsSection visual={sourcing.visual} action={actions} on_band>
               <SectionTitle>Profitez de milliers de tissus</SectionTitle>
               <Proof by="Anne-Claude">Une superbe sélection de tissus</Proof>
               <p>Nos collections voyagent avec nous jusqu'à chez vous.</p>
@@ -213,14 +212,15 @@ export const ServicePage = ({
                 <p>
                   Nous étudions {process.subject}&nbsp;: {process.criteria}.
                 </p>
-                <Proof by="Anne-Claude">Des conseils avisés</Proof>
               </div>
               <div className="space-y-4 pt-4">
                 <SectionSubtitle>
                   3. {capitalized(process.work)} à l'atelier
                 </SectionSubtitle>
-                <p>{process.workshop}.</p>
-                <p>Nous vous tenons informé durant toute {process.work}.</p>
+                <p>
+                  {process.workshop}, nous vous tenons informé durant tout le
+                  processus.
+                </p>
                 {process.duration && (
                   <p>
                     Comptez {process.duration} selon le projet&nbsp;: le temps
@@ -236,10 +236,9 @@ export const ServicePage = ({
                   Lorsque {process.ready}, nous fixons avec vous le jour et
                   l'heure de {process.appointment}.
                 </p>
-                <Proof by="Stephan">Livraison dans les (courts) délais</Proof>
                 <p>Enfin, {process.handover}&nbsp;:</p>
                 <SectionSubtitle>
-                  une pièce unique, à votre image.
+                  Votre pièce unique, à votre image, est enfin chez vous.
                 </SectionSubtitle>
                 {process.proof}
               </div>
@@ -271,7 +270,7 @@ export const ServicePage = ({
               <SectionTitle>
                 Faites-vous plaisir, c'est sans engagement
               </SectionTitle>
-              <Proof by="Annick">
+              <Proof by="Annick" customer="cliente">
                 N'hésitez pas et prenez rapidement contact avec eux.
               </Proof>
             </div>

@@ -21,6 +21,11 @@
 }
 
 @layer base {
+  :root {
+    --copy-margin: 15px;
+    --copy-padding: 20px;
+  }
+
   html {
     overflow-x: hidden;
   }
@@ -41,8 +46,8 @@
 }
 
 @utility copy-inset {
-  margin-inline: 15px;
-  padding-inline: 20px;
+  margin-inline: var(--copy-margin);
+  padding-inline: var(--copy-padding);
 
   @variant lg {
     margin-inline: 0;
