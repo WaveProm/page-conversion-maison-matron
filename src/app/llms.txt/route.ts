@@ -115,16 +115,19 @@ Comment contacter l'atelier ?
   - Il nous transmet sa vision, nous apportons nos 100 ans d'artisanat.
   - Nous échangeons directement, vous gardez un seul interlocuteur.
 - Ils nous ont confié leurs pièces
-  - « Des conseils avisés, une superbe sélection de tissus et un savoir-faire minutieux. Nous sommes ravis de nos nouvelles chaises et nous ferons sans aucun doute à nouveau appel à M. Matron. » - Anne-Claude
-  - « Nous avons remis 6 chaises de salon pour mettre une nouvelle tapisserie et sommes très satisfaits du résultat. Tissu de qualité, finitions impeccables, livraison dans les (courts) délais et un contact très agréable et professionnel. Nous pouvons recommander Tapissier Matron. » - Stephan
-  - « Grand professionnalisme sans oublier une bienveillance et sympathie exceptionnelles. » - MP
-  - « Je recommande Monsieur Matron qui a effectué une très jolie restauration sur mon fauteuil. Travail au top. » - Tony
-  - « Je recommande M. Matron, il a restauré mon fauteuil, le travail est parfait. » - Trévis
-  - « Très bon service, bonne écoute du client, patience le temps que le choix soit établi, livraison conforme aux attentes et travail très propre. » - Santiago
-  - « Je ne puis que recommander la Maison Matron qui est une belle entreprise familiale. De bon conseil avec un travail soigné et de qualité. Absolument ravie du rendu concernant un vieux fauteuil de famille, alors n'hésitez pas et prenez rapidement contact avec eux. » - Annick
-  - « De sincères remerciements à la famille Matron pour leur intervention. Ils ont littéralement sauvé notre enfilade en teck qui avait subi des dommages liés à une infiltration. » - Sebastien
-  - « Bon contact et bonne expertise. Mon fauteuil a maintenant un tissu magnifique ! Il commence sa seconde vie ! Merci. Je recommande cet artisan. » - Aline
-  - « Superbe travail ! Merci. » - Anne
+  - « Nous recommandons à 200 % cette entreprise familiale qui a rénové notre canapé en cuir acheté il y a 15 ans. L'assise et les dossiers s'étaient affaissés. Les travaux ont été faits dans les règles de l'art. Nous avons récupéré un canapé comme neuf. Un grand merci et bravo pour ce travail de qualité, chose rare de nos jours. » - Jean-Philippe Romand
+  - « Ravie du travail réalisé, mon canapé club est redevenu magnifique. Je recommande vivement M. Matron. » - Hans Biler
+  - « Je recommande M. Matron, il a restauré mon fauteuil, le travail est parfait. » - Trévis Bontemps
+  - « Très bon service, bonne écoute du client, patience le temps que le choix soit établi et livraison conforme aux attentes et travail très propre. » - Santiago Girardbille
+  - « Je ne puis que recommander la Maison Matron qui est une belle entreprise familiale. De bon conseil avec un travail soigné et de qualité. Absolument ravie du rendu concernant un vieux fauteuil de famille, alors n'hésitez pas et prenez rapidement contact avec eux. » - Annick Berniguet
+  - « De sincères remerciements à la famille Matron pour leur intervention. Ils ont littéralement sauvé notre enfilade en teck qui avait subi des dommages liés à une infiltration. » - Sebastien Coussieu
+  - « Bon contact et bonne expertise. Mon fauteuil a maintenant un tissu magnifique ! Il commence sa seconde vie ! Merci. Je recommande cet artisan. » - Aline Loiseau
+  - « Superbe travail ! Merci » - Ginguene Anne
+  - « Grand professionnalisme sans oublier une bienveillance et une sympathie exceptionnelles. » - MP
+  - « Je recommande Monsieur Matron qui a effectué une très jolie restauration sur mon fauteuil. Travail au top. » - Tony Mellard
+  - « Des conseils avisés, une superbe sélection de tissus et un savoir-faire minutieux. Nous sommes ravis de nos nouvelles chaises et nous ferons sans aucun doute à nouveau appel à M. Matron. » - Anne-Claude Gavin
+  - « Nous avons remis 6 chaises de salon pour mettre une nouvelle tapisserie et sommes très satisfaits du résultat. Tissu de qualité, finitions impeccables, livraison dans les (courts) délais et un contact très agréable et professionnel. Nous pouvons recommander Tapissier Matron. » - Stephan Suter
+  - « Très satisfaite du “relooking” de mon fauteuil. Il “trône” dans notre salon. Merci ! M. Matron » - Isabelle Vauthy
 - L'atelier vient à vous, c'est offert.
   - Je réserve ma visite
 `;
