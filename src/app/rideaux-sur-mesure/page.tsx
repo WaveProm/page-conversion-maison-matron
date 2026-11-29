@@ -46,7 +46,7 @@ const CustomCurtains = () => (
         work: "cousent chaque rideau à vos mesures, dans un vrai tissu : lin, coton, chanvre, soie ou velours",
       },
     ]}
-    sourcing={{ kind: "fabrics", visual: <BlackFloralPrint /> }}
+    sources={[{ kind: "fabrics", visual: <BlackFloralPrint /> }]}
     process={{
       project: "rideaux",
       material: "Un tissu",

@@ -1,6 +1,10 @@
 import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
-import { FiveChairs, MaisonMatronHero } from "../_components/visuals";
+import {
+  FiveChairs,
+  MaisonMatronHero,
+  TeakSideboard,
+} from "../_components/visuals";
 
 export const metadata = landing_metadata({
   pathname: "/sur-mesure",
@@ -29,12 +33,16 @@ const CustomFurniture = () => (
     }}
     services={[
       {
-        title: "Des meubles faits à vos mesures",
+        visual: { stacked: <TeakSideboard /> },
+        title: "Votre meuble unique au monde",
         artisans: "ébénistes",
         work: "fabriquent chaque meuble à vos mesures, dans les bois et les tissus que vous choisissez",
       },
     ]}
-    sourcing={{ kind: "chairmaker", visual: <FiveChairs /> }}
+    sources={[
+      { kind: "chairmaker", visual: <FiveChairs /> },
+      { kind: "fabrics" },
+    ]}
     process={{
       project: "meuble",
       material: "Un bois ou un tissu",

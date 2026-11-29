@@ -54,7 +54,7 @@ const SofaRestoration = () => (
         work: "restaurent, réparent ou refont votre canapé en cuir, et vous gardez le canapé que vous aimez",
       },
     ]}
-    sourcing={{ kind: "fabrics" }}
+    sources={[{ kind: "fabrics" }]}
     process={{
       anchor: "rembourrage",
       project: "canapé",
