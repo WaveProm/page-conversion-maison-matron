@@ -120,7 +120,9 @@ export const ServicePage = ({
           {asks_project && (
             <>
               <ServicesSection current={path}>
-                <SectionTitle>Quel est votre projet&nbsp;?</SectionTitle>
+                <SectionTitle id="services">
+                  Quel est votre projet&nbsp;?
+                </SectionTitle>
               </ServicesSection>
 
               <SectionSeparator />
@@ -205,7 +207,7 @@ export const ServicePage = ({
 
           <div id={process.anchor}>
             <VisualSection action={actions}>
-              <SectionTitle>
+              <SectionTitle id="processus">
                 L'atelier vient à vous, et c'est offert
               </SectionTitle>
               <div className="space-y-4 pt-4">
@@ -274,7 +276,7 @@ export const ServicePage = ({
           <SectionSeparator />
 
           <ReviewsSection>
-            <SectionTitle>
+            <SectionTitle id="avis">
               Un travail parfait et une famille à votre écoute, 4,7 étoiles sur
               Google.
             </SectionTitle>
@@ -284,7 +286,7 @@ export const ServicePage = ({
 
           <BookingSection source_page={page_name_of(path)}>
             <div className="space-y-4">
-              <SectionTitle>
+              <SectionTitle id="contact">
                 Faites-vous plaisir, c'est sans engagement
               </SectionTitle>
               <Proof by="Annick" customer="cliente">
@@ -298,7 +300,9 @@ export const ServicePage = ({
               <SectionSeparator />
 
               <ServicesSection current={path}>
-                <SectionTitle>Découvrez nos autres services</SectionTitle>
+                <SectionTitle id="services">
+                  Découvrez nos autres services
+                </SectionTitle>
               </ServicesSection>
             </>
           )}

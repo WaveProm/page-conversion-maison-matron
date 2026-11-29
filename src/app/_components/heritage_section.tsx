@@ -20,7 +20,9 @@ export const HeritageSection = ({ action, proof }: heritage_section_props) => (
     }
     action={action}
   >
-    <SectionTitle>Maison Matron, artisan depuis 4 générations</SectionTitle>
+    <SectionTitle id="maison">
+      Maison Matron, artisan depuis 4 générations
+    </SectionTitle>
     {proof}
     <p>
       Depuis plus d'un siècle, notre savoir-faire façonne des objets, travaillés
