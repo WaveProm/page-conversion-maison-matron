@@ -166,6 +166,18 @@ export const LionHeadSofa = () => (
   </figure>
 );
 
+export const OxbloodChesterfield = () => (
+  <figure>
+    <Image
+      src="/visuals/canape-chesterfield-cuir.jpg"
+      width={2752}
+      height={1536}
+      alt="Canapé Chesterfield en cuir bordeaux patiné, capitonné sur le dossier, l'assise et la façade, aux accoudoirs roulés bordés de clous, sur un fond de studio gris sombre."
+      sizes="100vw"
+    />
+  </figure>
+);
+
 export const VoltaireOrbitalMacro = () => (
   <figure>
     <AutoplayVideo

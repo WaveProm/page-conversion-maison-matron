@@ -34,17 +34,17 @@ const FurnitureRestoration = () => (
       verb: "porter",
       effort: "votre meuble est emporté à l'atelier",
       finish: "votre meuble est remis en place chez vous",
+      proof: (
+        <Proof by="Sebastien">
+          Ils ont littéralement sauvé notre enfilade en teck qui avait subi des
+          dommages liés à une infiltration.
+        </Proof>
+      ),
+      visual: <LouisPhilippeSofa />,
     }}
     services={[
       {
-        visual: { stacked: <LouisPhilippeSofa /> },
         title: "Des meubles anciens solides, et beaux à nouveau",
-        proof: (
-          <Proof by="Sebastien">
-            Ils ont littéralement sauvé notre enfilade en teck qui avait subi
-            des dommages liés à une infiltration.
-          </Proof>
-        ),
         artisans: "ébénistes",
         work: "réparent et restaurent chaque meuble ancien, jusqu'au traitement du bois",
       },

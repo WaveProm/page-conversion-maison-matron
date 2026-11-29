@@ -34,17 +34,17 @@ const ArmchairsAndChairs = () => (
       verb: "porter",
       effort: "vos fauteuils et vos chaises sont emportés à l'atelier",
       finish: "vos fauteuils et vos chaises sont remis en place chez vous",
+      proof: (
+        <Proof by="Stephan">
+          Nous avons remis 6 chaises de salon pour mettre une nouvelle
+          tapisserie et sommes très satisfaits du résultat.
+        </Proof>
+      ),
+      visual: <FiveChairs />,
     }}
     services={[
       {
-        visual: { stacked: <FiveChairs /> },
         title: "Des assises regarnies",
-        proof: (
-          <Proof by="Stephan">
-            Nous avons remis 6 chaises de salon pour mettre une nouvelle
-            tapisserie et sommes très satisfaits du résultat.
-          </Proof>
-        ),
         artisans: "tapissiers",
         work: "restaurent et regarnissent chaque fauteuil et chaque chaise, du Voltaire au Louis XV",
       },

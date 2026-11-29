@@ -30,10 +30,10 @@ const CustomFurniture = () => (
       verb: "mesurer",
       effort: "votre intérieur est mesuré sur place",
       finish: "votre meuble est livré et mis en place chez vous",
+      visual: <TeakSideboard />,
     }}
     services={[
       {
-        visual: { stacked: <TeakSideboard /> },
         title: "Votre meuble unique au monde",
         artisans: "ébénistes",
         work: "fabriquent chaque meuble à vos mesures, dans les bois et les tissus que vous choisissez",

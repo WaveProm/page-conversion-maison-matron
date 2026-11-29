@@ -3,7 +3,7 @@ import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
   LionHeadSofa,
-  ScissorsThroughLeather,
+  OxbloodChesterfield,
   TuftedLeatherSalon,
 } from "../_components/visuals";
 
@@ -27,29 +27,31 @@ const SofaRestoration = () => (
     }}
     desire={{ work: "refaire votre canapé", finish: "s'occuper du transport" }}
     benefits={{
-      title: "Votre canapé refait",
+      title: "Votre canapé en cuir ou en tissu",
       verb: "porter",
       effort: "votre canapé est emporté à l'atelier",
       finish: "votre canapé est remis en place chez vous",
+      proof: (
+        <Proof by="Jean-Philippe">
+          Notre canapé en cuir acheté il y a 15 ans. L'assise et les dossiers
+          s'étaient affaissés. […] Nous avons récupéré un canapé comme neuf.
+        </Proof>
+      ),
+      visual: (
+        <>
+          <OxbloodChesterfield />
+          <LionHeadSofa />
+        </>
+      ),
     }}
     services={[
       {
-        anchor: "tissu",
-        visual: { stacked: <LionHeadSofa /> },
         title: "Votre canapé en tissu, habillé de neuf",
         artisans: "tapissiers",
         work: "le retapissent dans le tissu que vous choisissez chez vous, parmi des milliers",
       },
       {
-        anchor: "cuir",
-        visual: { stacked: <ScissorsThroughLeather /> },
         title: "Votre canapé en cuir, restauré plutôt que remplacé",
-        proof: (
-          <Proof by="Jean-Philippe">
-            Notre canapé en cuir acheté il y a 15 ans. L'assise et les dossiers
-            s'étaient affaissés. […] Nous avons récupéré un canapé comme neuf.
-          </Proof>
-        ),
         artisans: "tapissiers",
         work: "restaurent, réparent ou refont votre canapé en cuir, et vous gardez le canapé que vous aimez",
       },

@@ -34,14 +34,14 @@ const CustomCurtains = () => (
       effort: "vos fenêtres sont mesurées sur place",
       finish:
         "vos rideaux sont posés chez vous, avec leurs rails et leurs tringles",
+      proof: (
+        <Proof by="Stephan">Tissu de qualité, finitions impeccables</Proof>
+      ),
+      visual: <BlackDamaskCurtain />,
     }}
     services={[
       {
-        visual: { stacked: <BlackDamaskCurtain /> },
         title: "Des rideaux qui tombent juste",
-        proof: (
-          <Proof by="Stephan">Tissu de qualité, finitions impeccables</Proof>
-        ),
         artisans: "courtepointières",
         work: "cousent chaque rideau à vos mesures, dans un vrai tissu : lin, coton, chanvre, soie ou velours",
       },

@@ -25,7 +25,7 @@ import { SectionSeparator } from "./section_separator";
 import { ServicesSection } from "./services_section";
 import { SectionSubtitle, SectionTitle } from "./typography";
 import { Proof, Verbatim } from "./verbatim";
-import { type placed_visual, VisualSection } from "./visual_section";
+import { VisualSection } from "./visual_section";
 import { CurtainWrappedGifts, RedTreePrint } from "./visuals";
 import { Watermarked } from "./watermarked";
 
@@ -38,10 +38,7 @@ const Actions = ({ tone }: actions_props) => (
 );
 
 type service_block = {
-  anchor?: string;
-  visual?: placed_visual;
   title: string;
-  proof?: ReactNode;
   artisans: string;
   work: string;
 };
@@ -60,7 +57,14 @@ type service_page_props = {
     material: string;
   };
   desire: { work: string; finish: string };
-  benefits: { title: string; verb: string; effort: string; finish: string };
+  benefits: {
+    title: string;
+    verb: string;
+    effort: string;
+    finish: string;
+    proof?: ReactNode;
+    visual: ReactNode;
+  };
   services: service_block[];
   sources: source[];
   process: {
@@ -86,7 +90,6 @@ export const ServicePage = ({
   hero,
   desire,
   benefits,
-  services,
   sources,
   process,
   offer,
@@ -138,10 +141,11 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <VisualSection action={actions}>
+          <VisualSection visual={{ stacked: benefits.visual }} action={actions}>
             <SectionTitle>
               {benefits.title}, sans vous occuper de rien.
             </SectionTitle>
+            {benefits.proof}
             <BulletList>
               <li>
                 Vous n'avez pas à vous déplacer&nbsp;: vous choisissez tout chez
@@ -153,21 +157,6 @@ export const ServicePage = ({
               <li>Vous n'avez rien à installer&nbsp;: {benefits.finish}.</li>
             </BulletList>
           </VisualSection>
-
-          {services.map((block) => (
-            <Fragment key={block.title}>
-              <SectionSeparator />
-              <div id={block.anchor}>
-                <VisualSection visual={block.visual} action={actions}>
-                  <SectionTitle>{block.title}</SectionTitle>
-                  {block.proof}
-                  <p>
-                    Nos {block.artisans} {block.work}.
-                  </p>
-                </VisualSection>
-              </div>
-            </Fragment>
-          ))}
 
           {sources.map((source) => (
             <Fragment key={source.kind}>
