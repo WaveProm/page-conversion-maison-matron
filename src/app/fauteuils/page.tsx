@@ -1,7 +1,12 @@
 import { landing_metadata } from "@/lib/landing_metadata";
+import { PortraitVideo } from "../_components/portrait_video";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
-import { FiveChairs, MaisonMatronHero } from "../_components/visuals";
+import {
+  FiveChairs,
+  MaisonMatronHero,
+  VoltaireOrbitalMacro,
+} from "../_components/visuals";
 
 export const metadata = landing_metadata({
   pathname: "/fauteuils",
@@ -36,7 +41,14 @@ const ArmchairsAndChairs = () => (
           tapisserie et sommes très satisfaits du résultat.
         </Proof>
       ),
-      visual: <FiveChairs />,
+      visual: (
+        <>
+          <FiveChairs />
+          <PortraitVideo>
+            <VoltaireOrbitalMacro />
+          </PortraitVideo>
+        </>
+      ),
     }}
     services={[
       {
