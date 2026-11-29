@@ -49,12 +49,12 @@ const report = (sends: send_result[]): dispatch_result => {
 
 export const dispatch_to_whatsapp = async (
   form_data: FormData,
-  form_id: string,
+  source_page: string,
   overrides: Partial<transport> = {},
 ): Promise<dispatch_result> => {
   const config = read_config();
   if (!config.ok) return report_config(config);
-  const values = [...form_values(form_data), form_id].map(flatten);
+  const values = [...form_values(form_data), source_page].map(flatten);
   const settled = await Promise.allSettled(
     config.config.recipients.map((to) =>
       send_template(to, values, config.config, overrides),

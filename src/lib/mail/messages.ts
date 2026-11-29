@@ -31,7 +31,7 @@ export const confirmation_message = (
 
 export const copy_message = (
   fields: mail_fields,
-  form_id: string,
+  source_page: string,
   config: mail_config,
 ): mail_message => ({
   from: config.from,
@@ -42,7 +42,7 @@ export const copy_message = (
     ...copy_lines.map(
       ({ field, label }) => `${label} : ${fields[field] ?? ""}`,
     ),
-    `Page : ${form_id}`,
+    `Page : ${source_page}`,
     "Ne pas répondre à ce message",
     "Campagne Maison Matron",
   ].join("\n\n"),
