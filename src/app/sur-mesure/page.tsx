@@ -63,7 +63,7 @@ const CustomFurniture = () => (
       appointment: "sa livraison",
       handover: "nous livrons votre meuble et le mettons en place",
     }}
-    offer={"10\u00a0% sur le travail du bois"}
+    offer={{ discount: "10\u00a0% sur le travail du bois" }}
   />
 );
 

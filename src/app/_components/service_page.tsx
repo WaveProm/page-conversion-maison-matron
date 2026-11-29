@@ -82,7 +82,7 @@ type service_page_props = {
     handover: string;
     proof?: ReactNode;
   };
-  offer: string;
+  offer: { discount: string; visual?: ReactNode };
 };
 
 export const ServicePage = ({
@@ -252,9 +252,12 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <OfferSection video={<CurtainWrappedGifts />} action={paper_actions}>
+          <OfferSection
+            video={offer.visual ?? <CurtainWrappedGifts />}
+            action={paper_actions}
+          >
             <OfferTitle>
-              Black Week&nbsp;: {offer}, jusqu'au dimanche 6 décembre à
+              Black Week&nbsp;: {offer.discount}, jusqu'au dimanche 6 décembre à
               23&nbsp;h&nbsp;59
             </OfferTitle>
           </OfferSection>

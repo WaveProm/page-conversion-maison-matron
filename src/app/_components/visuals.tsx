@@ -2,7 +2,6 @@ import Image from "next/image";
 import { AutoplayVideo } from "@/components/autoplay_video";
 import five_chairs from "../../../public/visuals/5-chaises.jpg";
 import lion_head_sofa from "../../../public/visuals/canape-lions.jpg";
-import scissors_poster from "../../../public/visuals/ciseaux-cuir-poster.jpg";
 import club_armchair from "../../../public/visuals/club-armchair.jpg";
 import carpenter_poster from "../../../public/visuals/ebeniste-atelier-poster.jpg";
 import louis_philippe_sofa from "../../../public/visuals/louis-philippe.jpg";
@@ -255,11 +254,9 @@ export const CarpenterAtWork = () => (
 );
 
 export const ScissorsThroughLeather = () => (
-  <figure>
-    <AutoplayVideo
-      src="/visuals/ciseaux-cuir.mp4"
-      poster={scissors_poster}
-      label="Gros plan de ciseaux de tailleur qui glissent dans un cuir sombre et le découpent, sous une lumière chaude."
-    />
-  </figure>
+  <AutoplayVideo
+    src="/video/ciseaux-cuir.mp4"
+    poster="/video/ciseaux-cuir-poster.jpg"
+    cover
+  />
 );

@@ -65,7 +65,7 @@ const CustomCurtains = () => (
       appointment: "la pose",
       handover: "nous posons les rails, la tringlerie et vos rideaux",
     }}
-    offer={"15\u00a0% sur tous les tissus"}
+    offer={{ discount: "15\u00a0% sur tous les tissus" }}
   />
 );
 

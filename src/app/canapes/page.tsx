@@ -4,6 +4,7 @@ import { Proof } from "../_components/verbatim";
 import {
   LionHeadSofa,
   OxbloodChesterfield,
+  ScissorsThroughLeather,
   TuftedLeatherSalon,
 } from "../_components/visuals";
 
@@ -77,7 +78,10 @@ const SofaRestoration = () => (
         </Proof>
       ),
     }}
-    offer={"15\u00a0% sur tous les tissus"}
+    offer={{
+      discount: "15\u00a0% sur tous les tissus",
+      visual: <ScissorsThroughLeather />,
+    }}
   />
 );
 

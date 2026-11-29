@@ -67,7 +67,7 @@ const ArmchairsAndChairs = () => (
         </Proof>
       ),
     }}
-    offer={"15\u00a0% sur tous les tissus"}
+    offer={{ discount: "15\u00a0% sur tous les tissus" }}
   />
 );
 
