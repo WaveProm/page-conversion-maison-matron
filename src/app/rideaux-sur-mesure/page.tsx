@@ -17,7 +17,6 @@ export const metadata = landing_metadata({
 const CustomCurtains = () => (
   <ServicePage
     path="/rideaux-sur-mesure"
-    advice="Conseil sur vos tissus"
     hero={{
       visual: <IvoryDamaskCurtain />,
       artisan: "Artisan tapissier et courtepointière",
@@ -61,7 +60,7 @@ const CustomCurtains = () => (
       appointment: "la pose",
       handover: "nous posons les rails, la tringlerie et vos rideaux",
     }}
-    offer="15 % sur tous les tissus"
+    offer={"15\u00a0% sur tous les tissus"}
   />
 );
 

@@ -13,7 +13,6 @@ export const metadata = landing_metadata({
 const CustomFurniture = () => (
   <ServicePage
     path="/sur-mesure"
-    advice="Conseil sur vos bois et tissus"
     hero={{
       visual: <MaisonMatronHero />,
       artisan: "Artisan ébéniste",
@@ -50,7 +49,7 @@ const CustomFurniture = () => (
       appointment: "sa livraison",
       handover: "nous livrons votre meuble et le mettons en place",
     }}
-    offer="10 % sur le travail du bois"
+    offer={"10\u00a0% sur le travail du bois"}
   />
 );
 

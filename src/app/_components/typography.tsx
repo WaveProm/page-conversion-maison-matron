@@ -15,7 +15,7 @@ export const SectionSubtitle = ({ children }: typography_props) => (
 );
 
 export const Caption = ({ children }: typography_props) => (
-  <figcaption className="mx-[15px] mt-2 px-5 font-display text-base leading-none text-sheet-ink italic md:mx-0 md:px-0">
+  <figcaption className="mx-(--copy-margin) mt-2 px-(--copy-padding) font-display text-base leading-none text-sheet-ink italic md:mx-0 md:px-0">
     {children}
   </figcaption>
 );

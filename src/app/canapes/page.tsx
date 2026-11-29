@@ -18,7 +18,6 @@ export const metadata = landing_metadata({
 const SofaRestoration = () => (
   <ServicePage
     path="/canapes"
-    advice="Conseil sur vos tissus"
     hero={{
       visual: <TuftedLeatherSalon />,
       artisan: "Artisan tapissier",
@@ -71,12 +70,12 @@ const SofaRestoration = () => (
       appointment: "son retour",
       handover: "nous ramenons votre canapé et le remettons en place",
       proof: (
-        <Proof by="Hans">
+        <Proof by="Hans" customer="cliente">
           Ravie du travail réalisé, mon canapé club est redevenu magnifique.
         </Proof>
       ),
     }}
-    offer="15 % sur tous les tissus"
+    offer={"15\u00a0% sur tous les tissus"}
   />
 );
 
