@@ -14,7 +14,6 @@ import {
   Hero,
   HeroClose,
   HeroFigures,
-  HeroLead,
   HeroOvertitle,
   HeroQuote,
   HeroTitle,
@@ -25,7 +24,7 @@ import { SectionSeparator } from "./section_separator";
 import { ServicesSection } from "./services_section";
 import { SectionSubtitle, SectionTitle } from "./typography";
 import { Proof, Verbatim } from "./verbatim";
-import { type placed_visual, VisualSection } from "./visual_section";
+import { VisualSection } from "./visual_section";
 import { CurtainWrappedGifts, RedTreePrint } from "./visuals";
 import { Watermarked } from "./watermarked";
 
@@ -38,17 +37,14 @@ const Actions = ({ tone }: actions_props) => (
 );
 
 type service_block = {
-  anchor?: string;
-  visual?: placed_visual;
   title: string;
-  proof?: ReactNode;
   artisans: string;
   work: string;
 };
 
 type source =
-  | { kind: "fabrics"; visual?: ReactNode }
-  | { kind: "chairmaker"; visual: ReactNode };
+  | { kind: "fabrics"; visual?: ReactNode; materials?: string }
+  | { kind: "chairmaker"; visual: ReactNode; title?: string };
 
 type service_page_props = {
   path: service_page_path;
@@ -60,7 +56,14 @@ type service_page_props = {
     material: string;
   };
   desire: { work: string; finish: string };
-  benefits: { title: string; verb: string; effort: string; finish: string };
+  benefits: {
+    title: string;
+    verb: string;
+    effort: string;
+    finish: string;
+    proof?: ReactNode;
+    visual: ReactNode;
+  };
   services: service_block[];
   sources: source[];
   process: {
@@ -78,7 +81,7 @@ type service_page_props = {
     handover: string;
     proof?: ReactNode;
   };
-  offer: string;
+  offer: { discount: string; visual?: ReactNode };
 };
 
 export const ServicePage = ({
@@ -86,7 +89,6 @@ export const ServicePage = ({
   hero,
   desire,
   benefits,
-  services,
   sources,
   process,
   offer,
@@ -99,9 +101,6 @@ export const ServicePage = ({
       <Hero video={hero.visual}>
         <HeroOvertitle>{hero.artisan} depuis 4 générations</HeroOvertitle>
         <HeroTitle>{hero.title} à Genève et Vaud, depuis 1921</HeroTitle>
-        <HeroLead>
-          {hero.piece} à la main, {hero.material}
-        </HeroLead>
         <HeroFigures />
         <HeroClose>
           <HeroQuote>
@@ -138,10 +137,16 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <VisualSection action={actions}>
+          <VisualSection visual={{ stacked: benefits.visual }} action={actions}>
             <SectionTitle>
               {benefits.title}, sans vous occuper de rien.
             </SectionTitle>
+            {benefits.proof && (
+              <>
+                {benefits.proof}
+                <SectionSeparator in_section />
+              </>
+            )}
             <BulletList>
               <li>
                 Vous n'avez pas à vous déplacer&nbsp;: vous choisissez tout chez
@@ -154,27 +159,14 @@ export const ServicePage = ({
             </BulletList>
           </VisualSection>
 
-          {services.map((block) => (
-            <Fragment key={block.title}>
-              <SectionSeparator />
-              <div id={block.anchor}>
-                <VisualSection visual={block.visual} action={actions}>
-                  <SectionTitle>{block.title}</SectionTitle>
-                  {block.proof}
-                  <p>
-                    Nos {block.artisans} {block.work}.
-                  </p>
-                </VisualSection>
-              </div>
-            </Fragment>
-          ))}
-
           {sources.map((source) => (
             <Fragment key={source.kind}>
               <SectionSeparator />
               {source.kind === "fabrics" ? (
                 <FabricsSection visual={source.visual} action={actions} on_band>
-                  <SectionTitle>Profitez de milliers de tissus</SectionTitle>
+                  <SectionTitle>
+                    Profitez de milliers de {source.materials ?? "tissus"}
+                  </SectionTitle>
                   <Proof by="Anne-Claude">
                     Une superbe sélection de tissus
                   </Proof>
@@ -187,7 +179,7 @@ export const ServicePage = ({
                   action={actions}
                 >
                   <SectionTitle>
-                    Profitez du dernier chaisier de Suisse
+                    {source.title ?? "Profitez du dernier chaisier de Suisse"}
                   </SectionTitle>
                   <p>Nous travaillons avec lui pour chacune de vos chaises.</p>
                   <p>Il les assemble à l'ancienne, dans des bois de Suisse.</p>
@@ -256,9 +248,12 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <OfferSection video={<CurtainWrappedGifts />} action={paper_actions}>
+          <OfferSection
+            video={offer.visual ?? <CurtainWrappedGifts />}
+            action={paper_actions}
+          >
             <OfferTitle>
-              Black Week&nbsp;: {offer}, jusqu'au dimanche 6 décembre à
+              Black Week&nbsp;: {offer.discount}, jusqu'au dimanche 6 décembre à
               23&nbsp;h&nbsp;59
             </OfferTitle>
           </OfferSection>

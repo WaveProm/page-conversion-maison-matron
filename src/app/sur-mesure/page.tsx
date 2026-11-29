@@ -2,6 +2,7 @@ import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import {
   BurlSideboard,
+  CarpenterAtWork,
   FiveChairs,
   TeakSideboard,
 } from "../_components/visuals";
@@ -30,17 +31,26 @@ const CustomFurniture = () => (
       verb: "mesurer",
       effort: "votre intérieur est mesuré sur place",
       finish: "votre meuble est livré et mis en place chez vous",
+      visual: (
+        <>
+          <TeakSideboard />
+          <CarpenterAtWork />
+        </>
+      ),
     }}
     services={[
       {
-        visual: { stacked: <TeakSideboard /> },
         title: "Votre meuble unique au monde",
         artisans: "ébénistes",
         work: "fabriquent chaque meuble à vos mesures, dans les bois et les tissus que vous choisissez",
       },
     ]}
     sources={[
-      { kind: "chairmaker", visual: <FiveChairs /> },
+      {
+        kind: "chairmaker",
+        visual: <FiveChairs />,
+        title: "Vos chaises sur mesure, par le dernier chaisier de Suisse",
+      },
       { kind: "fabrics" },
     ]}
     process={{
@@ -57,7 +67,7 @@ const CustomFurniture = () => (
       appointment: "sa livraison",
       handover: "nous livrons votre meuble et le mettons en place",
     }}
-    offer={"10\u00a0% sur le travail du bois"}
+    offer={{ discount: "10\u00a0% sur le travail du bois" }}
   />
 );
 

@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
 import logo from "../../../public/brand/maison-matron-logo-complete.svg";
 import { Frame } from "./frame";
-import styles from "./hero.module.css";
+import { ProgressiveBlur } from "./progressive_blur";
 import { Quote, SectionSubtitle } from "./typography";
 
 type hero_props = { video: ReactNode; children: ReactNode };
@@ -12,22 +11,7 @@ export const Hero = ({ video, children }: hero_props) => (
   <section className="relative overflow-hidden bg-ink text-paper">
     {video}
     <div aria-hidden className="absolute inset-0 bg-ink/50" />
-    <div
-      aria-hidden
-      className={cn(
-        "pointer-events-none absolute inset-x-0 bottom-0 h-[20%] *:absolute *:inset-0",
-        styles.blur,
-      )}
-    >
-      <div />
-      <div />
-      <div />
-      <div />
-      <div />
-      <div />
-      <div />
-      <div />
-    </div>
+    <ProgressiveBlur />
     <div className="page-width relative flex min-h-svh flex-col justify-between gap-12 pt-5 pb-12 lg:gap-16 lg:pb-[min(6%,86px)]">
       <div className="grid grid-cols-[min(286px,100%)] justify-center px-12">
         <Image

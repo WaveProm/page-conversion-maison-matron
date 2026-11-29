@@ -1,10 +1,11 @@
 import { landing_metadata } from "@/lib/landing_metadata";
+import { PortraitVideo } from "../_components/portrait_video";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
   FiveChairs,
   MaisonMatronHero,
-  MaisonMatronReel,
+  VoltaireOrbitalMacro,
 } from "../_components/visuals";
 
 export const metadata = landing_metadata({
@@ -34,22 +35,29 @@ const ArmchairsAndChairs = () => (
       verb: "porter",
       effort: "vos fauteuils et vos chaises sont emportés à l'atelier",
       finish: "vos fauteuils et vos chaises sont remis en place chez vous",
+      proof: (
+        <Proof by="Stephan">
+          Nous avons remis 6 chaises de salon pour mettre une nouvelle
+          tapisserie et sommes très satisfaits du résultat.
+        </Proof>
+      ),
+      visual: (
+        <PortraitVideo>
+          <VoltaireOrbitalMacro />
+        </PortraitVideo>
+      ),
     }}
     services={[
       {
-        visual: { stacked: <FiveChairs /> },
         title: "Des assises regarnies",
-        proof: (
-          <Proof by="Stephan">
-            Nous avons remis 6 chaises de salon pour mettre une nouvelle
-            tapisserie et sommes très satisfaits du résultat.
-          </Proof>
-        ),
         artisans: "tapissiers",
         work: "restaurent et regarnissent chaque fauteuil et chaque chaise, du Voltaire au Louis XV",
       },
     ]}
-    sources={[{ kind: "fabrics", visual: <MaisonMatronReel /> }]}
+    sources={[
+      { kind: "chairmaker", visual: <FiveChairs /> },
+      { kind: "fabrics" },
+    ]}
     process={{
       project: "fauteuils ou de chaises",
       material: "Un tissu",
@@ -71,7 +79,7 @@ const ArmchairsAndChairs = () => (
         </Proof>
       ),
     }}
-    offer={"15\u00a0% sur tous les tissus"}
+    offer={{ discount: "15\u00a0% sur tous les tissus" }}
   />
 );
 

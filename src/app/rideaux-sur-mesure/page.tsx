@@ -3,8 +3,8 @@ import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
   BlackDamaskCurtain,
-  BlackFloralPrint,
   IvoryDamaskCurtain,
+  SewingBeads,
 } from "../_components/visuals";
 
 export const metadata = landing_metadata({
@@ -34,19 +34,24 @@ const CustomCurtains = () => (
       effort: "vos fenêtres sont mesurées sur place",
       finish:
         "vos rideaux sont posés chez vous, avec leurs rails et leurs tringles",
+      proof: (
+        <Proof by="Stephan">Tissu de qualité, finitions impeccables</Proof>
+      ),
+      visual: (
+        <>
+          <BlackDamaskCurtain />
+          <SewingBeads />
+        </>
+      ),
     }}
     services={[
       {
-        visual: { stacked: <BlackDamaskCurtain /> },
         title: "Des rideaux qui tombent juste",
-        proof: (
-          <Proof by="Stephan">Tissu de qualité, finitions impeccables</Proof>
-        ),
         artisans: "courtepointières",
         work: "cousent chaque rideau à vos mesures, dans un vrai tissu : lin, coton, chanvre, soie ou velours",
       },
     ]}
-    sources={[{ kind: "fabrics", visual: <BlackFloralPrint /> }]}
+    sources={[{ kind: "fabrics" }]}
     process={{
       project: "rideaux",
       material: "Un tissu",
@@ -60,7 +65,7 @@ const CustomCurtains = () => (
       appointment: "la pose",
       handover: "nous posons les rails, la tringlerie et vos rideaux",
     }}
-    offer={"15\u00a0% sur tous les tissus"}
+    offer={{ discount: "15\u00a0% sur tous les tissus" }}
   />
 );
 

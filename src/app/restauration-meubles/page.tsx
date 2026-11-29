@@ -2,6 +2,7 @@ import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
+  CarpenterAtWork,
   FiveChairs,
   LouisPhilippeSofa,
   MarquetryChest,
@@ -34,17 +35,22 @@ const FurnitureRestoration = () => (
       verb: "porter",
       effort: "votre meuble est emporté à l'atelier",
       finish: "votre meuble est remis en place chez vous",
+      proof: (
+        <Proof by="Sebastien">
+          Ils ont littéralement sauvé notre enfilade en teck qui avait subi des
+          dommages liés à une infiltration.
+        </Proof>
+      ),
+      visual: (
+        <>
+          <LouisPhilippeSofa />
+          <CarpenterAtWork />
+        </>
+      ),
     }}
     services={[
       {
-        visual: { stacked: <LouisPhilippeSofa /> },
         title: "Des meubles anciens solides, et beaux à nouveau",
-        proof: (
-          <Proof by="Sebastien">
-            Ils ont littéralement sauvé notre enfilade en teck qui avait subi
-            des dommages liés à une infiltration.
-          </Proof>
-        ),
         artisans: "ébénistes",
         work: "réparent et restaurent chaque meuble ancien, jusqu'au traitement du bois",
       },
@@ -63,7 +69,7 @@ const FurnitureRestoration = () => (
       appointment: "son retour",
       handover: "nous ramenons votre meuble et le remettons en place",
     }}
-    offer={"10\u00a0% sur le travail du bois"}
+    offer={{ discount: "10\u00a0% sur le travail du bois" }}
   />
 );
 
