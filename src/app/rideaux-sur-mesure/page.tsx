@@ -156,10 +156,7 @@ const CustomCurtains = () => (
 
         <SectionSeparator />
 
-        <WideVisualSection
-          visual={<RedTreePrint />}
-          action={<Actions tone="secondary" />}
-        >
+        <CenteredSection>
           <SectionTitle>Le processus &amp; la restitution</SectionTitle>
           <p>Nos courtepointières confectionnent vos rideaux à vos mesures.</p>
           <p>Nous vous tenons informé durant toute la confection.</p>
@@ -171,7 +168,10 @@ const CustomCurtains = () => (
           <SectionSubtitle>
             vos fenêtres habillées, à votre image.
           </SectionSubtitle>
-        </WideVisualSection>
+          <div className="mt-8 lg:mt-12">
+            <Actions tone="secondary" />
+          </div>
+        </CenteredSection>
 
         <SectionSeparator />
 
@@ -200,7 +200,7 @@ const CustomCurtains = () => (
 
         <ServicesSection current="/rideaux-sur-mesure" />
       </div>
-      <Footer />
+      <Footer backdrop={<RedTreePrint />} />
     </Watermarked>
     <script type="application/ld+json">{structured_data_json}</script>
   </main>
