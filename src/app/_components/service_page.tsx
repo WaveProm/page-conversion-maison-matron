@@ -145,7 +145,12 @@ export const ServicePage = ({
             <SectionTitle>
               {benefits.title}, sans vous occuper de rien.
             </SectionTitle>
-            {benefits.proof}
+            {benefits.proof && (
+              <>
+                {benefits.proof}
+                <SectionSeparator in_section />
+              </>
+            )}
             <BulletList>
               <li>
                 Vous n'avez pas à vous déplacer&nbsp;: vous choisissez tout chez
