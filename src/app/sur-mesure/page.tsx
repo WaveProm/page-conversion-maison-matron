@@ -46,7 +46,11 @@ const CustomFurniture = () => (
       },
     ]}
     sources={[
-      { kind: "chairmaker", visual: <FiveChairs /> },
+      {
+        kind: "chairmaker",
+        visual: <FiveChairs />,
+        title: "Vos chaises sur mesure, par le dernier chaisier de Suisse",
+      },
       { kind: "fabrics" },
     ]}
     process={{

@@ -44,7 +44,7 @@ type service_block = {
 
 type source =
   | { kind: "fabrics"; visual?: ReactNode; materials?: string }
-  | { kind: "chairmaker"; visual?: ReactNode };
+  | { kind: "chairmaker"; visual?: ReactNode; title?: string };
 
 type service_page_props = {
   path: service_page_path;
@@ -183,7 +183,7 @@ export const ServicePage = ({
                   action={actions}
                 >
                   <SectionTitle>
-                    Profitez du dernier chaisier de Suisse
+                    {source.title ?? "Profitez du dernier chaisier de Suisse"}
                   </SectionTitle>
                   <p>Nous travaillons avec lui pour chacune de vos chaises.</p>
                   <p>Il les assemble à l'ancienne, dans des bois de Suisse.</p>
