@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   typedRoutes: true,
-  experimental: { typedEnv: true },
+  experimental: { typedEnv: true, inlineCss: true },
   outputFileTracingIncludes: {
     "/": confirmation_templates,
   },
