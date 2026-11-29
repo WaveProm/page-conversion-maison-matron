@@ -30,6 +30,28 @@ export const IvoryDamaskCurtain = () => (
   />
 );
 
+export const MarquetryChest = () => (
+  <Image
+    src="/visuals/commode-marqueterie.jpg"
+    alt="Une commode haute à cinq tiroirs en bois clair, marquetée d'une branche de prunier en fleurs qui monte d'un tiroir à l'autre, dans un bâti noir couronné d'une frise en damier, sur fond blanc."
+    fill
+    preload
+    sizes="(orientation: portrait) 180vh, 100vw"
+    className="object-cover"
+  />
+);
+
+export const BurlSideboard = () => (
+  <Image
+    src="/visuals/buffet-loupe.jpg"
+    alt="Un buffet bas en bois clair à quatre portes galbées, plaquées d'une loupe aux veines en miroir, sur quatre pieds cylindriques, sur fond blanc."
+    fill
+    preload
+    sizes="(orientation: portrait) 180vh, 100vw"
+    className="object-cover"
+  />
+);
+
 export const SunlightThroughBlinds = () => (
   <AutoplayVideo
     src="/video/stores-sur-mesure-hero.mp4"

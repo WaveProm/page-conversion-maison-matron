@@ -1,8 +1,8 @@
 import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import {
+  BurlSideboard,
   FiveChairs,
-  MaisonMatronHero,
   TeakSideboard,
 } from "../_components/visuals";
 
@@ -18,7 +18,7 @@ const CustomFurniture = () => (
   <ServicePage
     path="/sur-mesure"
     hero={{
-      visual: <MaisonMatronHero />,
+      visual: <BurlSideboard />,
       artisan: "Artisan ébéniste",
       title: "Meubles et chaises sur mesure",
       piece: "Votre meuble fabriqué",

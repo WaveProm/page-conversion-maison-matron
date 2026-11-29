@@ -1,7 +1,11 @@
 import { landing_metadata } from "@/lib/landing_metadata";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
-import { FiveChairs, WalnutSecretary } from "../_components/visuals";
+import {
+  FiveChairs,
+  MarquetryChest,
+  WalnutSecretary,
+} from "../_components/visuals";
 
 export const metadata = landing_metadata({
   pathname: "/restauration-meubles",
@@ -15,6 +19,7 @@ const FurnitureRestoration = () => (
   <ServicePage
     path="/restauration-meubles"
     hero={{
+      visual: <MarquetryChest />,
       artisan: "Artisan ébéniste",
       title: "Restauration de meubles anciens",
       piece: "Votre meuble ancien restauré",
