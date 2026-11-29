@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
-import { form_id, type service_path } from "@/lib/service_path";
+import { page_name_of } from "@/lib/gads/origin_rule";
+import type { service_path } from "@/lib/service_path";
 import { structured_data_json } from "@/lib/structured_data";
 import { capitalized } from "@/lib/utils";
 import { BookingSection } from "./booking_section";
@@ -281,7 +282,7 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <BookingSection form_id={form_id(path)}>
+          <BookingSection source_page={page_name_of(path)}>
             <div className="space-y-4">
               <SectionTitle>
                 Faites-vous plaisir, c'est sans engagement

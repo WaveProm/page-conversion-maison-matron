@@ -55,18 +55,17 @@ A field is `<Field name="…" label="…" />`. Its `name` is a key of the dictio
 
 Several inputs may share `freetext`, their values arrive joined by a blank line. An input with any other `name` reaches no module but WhatsApp. A new key is one line in `src/lib/form_contract/dictionary.ts` and one row in the table of each module that wants it.
 
-The dictionary also holds nine house keys no visitor types, the visit origin: `gclid`, `gbraid`, `wbraid`, `fbclid`, `utm_source`, `utm_campaign`, `utm_content`, `utm_term`, `source_page`. The gads script writes them as hidden inputs in every form, a page never declares them and `Field` does not take them. Only the GHL table reads them; Meta, the mail and WhatsApp ignore them.
+The dictionary also holds nine house keys no visitor types, the visit origin: `gclid`, `gbraid`, `wbraid`, `fbclid`, `utm_source`, `utm_campaign`, `utm_content`, `utm_term`, `source_page`. The gads script writes them as hidden inputs in every form, and `Field` does not take them. On this site `BookingSection` also renders `source_page` itself, see « La page de provenance d'une demande ». Only the GHL table reads them as fields; Meta ignores them, and the mail and WhatsApp receive the source page as an argument of `submit_lead`, never as an input.
 
-WhatsApp reads no table: every named input fills the next variable of the template, in the order of the page, and `form_id` fills the last one. The client's template is written in that order, with one variable per input plus one for the id, from 1 to 46 variables. A form and a template that disagree are refused by Meta with code `132000` and logged.
+WhatsApp reads no table: every named input fills the next variable of the template, in the order of the page, and the source page fills the last one. The client's template is written in that order, with one variable per input plus one for the page, from 1 to 46 variables. A form and a template that disagree are refused by Meta with code `132000` and logged.
 
-The fields go inside the page's `LeadForm`, the one client component: it calls the page's action, and renders `failure` when the submission fails. On submit it checks the lead against the page's `_lib/lead.ts`, the one Zod schema of its six fields, all required and `email` a valid email: a wrong lead never leaves, and each `Field` shows its error under its input. `form_id` is required: it names the form, lands on the `id` of the `<form>` and is bound to the page's `submit_lead` as its first argument, so the WhatsApp message says which page the lead came from, `luxe` for `/`.
+The fields go inside the page's `LeadForm`, the one client component: it calls the page's action, and renders `failure` when the submission fails. On submit it checks the lead against the page's `_lib/lead.ts`, the one Zod schema of its six fields, all required and `email` a valid email: a wrong lead never leaves, and each `Field` shows its error under its input. The form is the same on every page: it carries no id of its own and `submit_lead` takes the `FormData` alone. The page a lead comes from travels in the form itself, in its `source_page` field, see « La page de provenance d'une demande ».
 
 ```tsx
 import { Field } from "./_components/field";
 import { LeadForm } from "./_components/lead_form";
 
 <LeadForm
-  form_id="contact"
   className="flex flex-col gap-3"
   failure={<p role="alert">L'envoi a échoué, réessayez dans un instant.</p>}
 >
@@ -77,7 +76,7 @@ import { LeadForm } from "./_components/lead_form";
 </LeadForm>;
 ```
 
-Each page carries its own form, `src/app/page.tsx` for `/`, and its own confirmation page, `src/app/confirmation/page.tsx`, where a success lands. A confirmation route is named `/confirmation` under the page's own path: `/confirmation` for `/`.
+On this site the six pages render the one form of `BookingSection` through `ServicePage`, and a success lands on `src/app/confirmation/page.tsx`, `/confirmation`.
 
 ## 4. Plug the services
 
@@ -87,23 +86,26 @@ Each page's `actions.ts`, `src/app/actions.ts` for `/`, is the only place its fo
 "use server";
 
 import { redirect } from "next/navigation";
+import { page_key } from "@/lib/gads/origin_rule";
 import { deliver_to_ghl } from "@/lib/ghl/deliver";
 import { send_confirmation } from "@/lib/mail/send";
 import { capture } from "@/lib/meta_capi/capture";
 import { lead_submission_allowed } from "@/lib/rate_limit/submission_limit";
 import { dispatch_to_whatsapp } from "@/lib/whatsapp_dispatch/dispatch";
 import { valid_lead } from "./_lib/lead";
+import { source_page_of } from "./_lib/source_page";
 
 export const submit_lead = async (
-  form_id: string,
   form_data: FormData,
 ): Promise<{ status: "failed" }> => {
   if (!valid_lead(form_data)) return { status: "failed" };
   if (!(await lead_submission_allowed())) return { status: "failed" };
-  const dispatch = dispatch_to_whatsapp(form_data, form_id);
+  const source_page = source_page_of(form_data);
+  form_data.set(page_key, source_page);
+  const dispatch = dispatch_to_whatsapp(form_data, source_page);
   await capture("Lead", form_data);
   deliver_to_ghl(form_data);
-  const confirmation = await send_confirmation(form_data);
+  const confirmation = await send_confirmation(form_data, source_page);
   await dispatch;
   if (!confirmation.ok && confirmation.code !== "disabled")
     return { status: "failed" };
@@ -114,10 +116,10 @@ export const submit_lead = async (
 | Service  | Call                                                                    | Before the response                                                      | After the response, in `after()`                | Returns                                           |
 | -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------- |
 | Limit    | `await lead_submission_allowed()` first                                 | counts the IP in Upstash, in production only                             | nothing                                         | `false` above 20 per 24 hours, the submission fails |
-| WhatsApp | `dispatch_to_whatsapp(form_data, form_id)` next, `await dispatch` last  | posts one template message per number at once, awaited before both exits | nothing                                         | `{ ok: true, sends }`, one per number, never read |
+| WhatsApp | `dispatch_to_whatsapp(form_data, source_page)` next, `await dispatch` last | posts one template message per number at once, awaited before both exits | nothing                                         | `{ ok: true, sends }`, one per number, never read |
 | Meta     | `await capture("Lead", form_data)`                                      | writes the `meta_identity` cookie                                        | sends the event, three attempts                 | `{ ok: true }` when scheduled                     |
 | GHL      | `deliver_to_ghl(form_data)`                                             | nothing                                                                  | reads the ids of the custom fields, upserts the contact with the visit origin, then posts the whole form to the workflow webhook | `{ ok: true }` when scheduled                     |
-| Mail     | `await send_confirmation(form_data)`                                    | sends the confirmation to the lead, waits                                | mails the whole form to `MAIL_INBOX`            | the confirmation's own result                     |
+| Mail     | `await send_confirmation(form_data, source_page)`                       | sends the confirmation to the lead, waits                                | mails the whole form to `MAIL_INBOX`            | the confirmation's own result                     |
 
 Only the confirmation mail decides the visitor's fate: sent means `/confirmation`, a switched-off mail module too, anything else means `{ status: "failed" }` and the form stays. WhatsApp never changes it: its sends leave right after the rate limit, run beside Meta and the mail, and are awaited so that no send depends on `after()` or on the host keeping the function alive; the visitor waits at most the 10 s timeout beyond the mail. The copy to the inbox is the safety net: what GHL missed is entered by hand from it, and a switched-off mail module sends neither the confirmation nor the copy.
 
@@ -172,6 +174,52 @@ Sur ce site, le numéro est écrit à la main dans les huit `CallToAction` de `s
 Check it on the site, with the three real values set: open a page ending in `#google-wcc-debug`, which forces the forwarding number to show. The text and the `tel:` link both carry the forwarding number, and Google's debug panel says why when they do not.
 
 Unplug gads: delete `<VisitOrigin />`, `<GoogleTag />`, the `origin_proxy` call and the `with_visit_origin` call. Remove it: also its folder, `src/components/visit_origin.tsx` and `google_tag.tsx`, the nine keys of the dictionary and `custom_field_table`. `GADS_ENABLED=false` makes it inert: no script, no tag, no cookie, and the nine keys are stripped from what GHL receives.
+
+## La page de provenance d'une demande
+
+Les six pages du site, `/`, `/fauteuils`, `/canapes`, `/restauration-meubles`, `/sur-mesure` et `/rideaux-sur-mesure`, rendent le même formulaire, celui de `BookingSection`, par le gabarit `ServicePage`.
+Une seule chose change d'une page à l'autre : le nom de la page, que le formulaire porte dans un champ caché `source_page`.
+GoHighLevel, le WhatsApp et la copie par mail reçoivent tous ce même nom, si bien que chaque demande dit d'où elle part.
+
+### Le nom d'une page
+
+Le nom d'une page est son chemin en minuscules, sans accent ni barre : `accueil` pour `/`, `fauteuils`, `canapes`, `restauration-meubles`, `sur-mesure` et `rideaux-sur-mesure`.
+Une seule fonction le calcule, `page_name_of` de `src/lib/gads/origin_rule.ts`, pour le serveur comme pour le script du navigateur.
+La liste des pages est `service_paths` de `src/lib/service_path.ts`.
+
+### Le chemin d'une demande
+
+1. Au rendu, `ServicePage` passe `page_name_of(path)` à `BookingSection`, qui l'écrit dans le champ caché `<input type="hidden" name="source_page">` du formulaire.
+2. Dans le navigateur, quand le module gads est allumé, son script réécrit ce champ avec le nom tiré de `location.pathname`, qui est le même.
+3. À l'envoi, `submit_lead` de `src/app/actions.ts` lit ce champ par `source_page_of` de `src/app/_lib/source_page.ts`.
+   Un nom qui n'est pas celui d'une des six pages devient `inconnue` : la demande part quand même, et rien ne la refuse pour son nom de page.
+   `submit_lead` réécrit ce nom dans le champ `source_page` du `FormData`, puis le passe à chaque module.
+4. Chaque canal le reçoit :
+
+| Canal | Ce qu'il reçoit | Où le lire |
+| ----- | --------------- | ---------- |
+| GoHighLevel, le contact | le champ `source_page` du formulaire, par `custom_field_table` de `src/lib/ghl/form_table.ts` | le champ de contact « Page de provenance », clé `contact.page_de_provenance` |
+| GoHighLevel, le webhook | la clé `source_page` du corps posté à `GHL_FORM_WEBHOOK_URL` | le déclencheur `Inbound Webhook` du workflow |
+| WhatsApp | le second argument de `dispatch_to_whatsapp`, la dernière variable du modèle | le message reçu par chaque numéro |
+| Copie par mail | le second argument de `send_confirmation`, la ligne « Page : … » de `copy_message` | la boîte `MAIL_INBOX`, quand le module mail est allumé |
+
+Meta ne reçoit pas la page.
+
+### Ce dont dépend GoHighLevel
+
+GoHighLevel lit la page par `with_visit_origin`, le module gads, comme les huit autres clés de l'origine de la visite.
+Avec `GADS_ENABLED=false`, les neuf clés sont retirées de ce que reçoit GoHighLevel, la page comprise, alors que le WhatsApp et le mail la nomment toujours.
+Le champ `contact.page_de_provenance` existe dans la location de Maison Matron : l'envoi réel du 2026-11-25 l'a posé à `accueil` sur le contact.
+
+### Ajouter une page
+
+Un chemin ajouté à `service_paths` devient un nom de page connu.
+La page qui rend `ServicePage` avec ce chemin porte son nom dans le formulaire, sans autre changement.
+
+### Vérifier sans rien envoyer
+
+Le contenu construit pour chaque canal se vérifie dans un test Vitest, comme ceux de `src/lib/*/tests` : `form_with_origin` puis `contact_payload_of` et `webhook_payload_of` pour GoHighLevel, `dispatch_to_whatsapp` avec un `fetch` factice, et `copy_message` pour le mail.
+L'environnement des modules y est simulé, et aucune requête ne quitte le processus.
 
 ## 5. Read a result
 
