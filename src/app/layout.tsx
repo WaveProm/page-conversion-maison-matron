@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { EB_Garamond } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import { GoogleTag } from "@/components/google_tag";
 import { PageView } from "@/components/page_view";
@@ -37,6 +38,11 @@ const RootLayout = ({ children }: LayoutProps<"/">) => (
     className={`${ebGaramond.variable} scroll-smooth`}
   >
     <body className="bg-paper font-sans text-base leading-[1.35] text-ink antialiased">
+      <Script
+        src="https://cdn.cookie-script.com/s/1c8b0ba693dd55c92603c66cee1c530e.js"
+        charSet="UTF-8"
+        strategy="beforeInteractive"
+      />
       {children}
       <Suspense fallback={null}>
         <PageView />
