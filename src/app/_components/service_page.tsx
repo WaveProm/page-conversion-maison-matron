@@ -49,6 +49,7 @@ type source =
 
 type service_page_props = {
   path: service_path;
+  banner: ReactNode;
   asks_project?: boolean;
   hero: {
     visual?: ReactNode;
@@ -87,6 +88,7 @@ type service_page_props = {
 
 export const ServicePage = ({
   path,
+  banner,
   asks_project,
   hero,
   desire,
@@ -100,6 +102,7 @@ export const ServicePage = ({
 
   return (
     <main className="max-md:[--copy-margin:0px] max-md:[--copy-padding:0.75rem]">
+      {banner}
       <Hero video={hero.visual}>
         <HeroOvertitle>{hero.artisan} depuis 4 générations</HeroOvertitle>
         <HeroTitle>{hero.title} à Genève et Vaud, depuis 1921</HeroTitle>
