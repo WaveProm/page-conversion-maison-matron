@@ -59,7 +59,6 @@ const SofaRestoration = () => (
     ]}
     sources={[{ kind: "fabrics", materials: "cuirs et de tissus" }]}
     process={{
-      anchor: "rembourrage",
       project: "canapé",
       material: "Un tissu ou un cuir",
       subject: "votre canapé",
