@@ -1,4 +1,5 @@
 import { landing_metadata } from "@/lib/landing_metadata";
+import { FabricsBlackWeekBanner } from "../_components/black_week_banners";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
@@ -17,6 +18,7 @@ export const metadata = landing_metadata({
 const CustomCurtains = () => (
   <ServicePage
     path="/rideaux-sur-mesure"
+    banner={<FabricsBlackWeekBanner />}
     hero={{
       visual: <IvoryDamaskCurtain />,
       artisan: "Artisan tapissier et courtepointière",

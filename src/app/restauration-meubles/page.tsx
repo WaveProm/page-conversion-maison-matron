@@ -1,4 +1,5 @@
 import { landing_metadata } from "@/lib/landing_metadata";
+import { WoodBlackWeekBanner } from "../_components/black_week_banners";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
@@ -19,6 +20,7 @@ export const metadata = landing_metadata({
 const FurnitureRestoration = () => (
   <ServicePage
     path="/restauration-meubles"
+    banner={<WoodBlackWeekBanner />}
     hero={{
       visual: <MarquetryChest />,
       artisan: "Artisan ébéniste",

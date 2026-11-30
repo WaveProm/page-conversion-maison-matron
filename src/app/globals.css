@@ -18,6 +18,7 @@
   --color-sheet: #fffdf8;
   --color-sheet-ink: rgb(0 0 0 / 0.7);
   --color-sheet-rule: rgb(0 0 0 / 0.35);
+  --color-offer: #39ff14;
 }
 
 @layer base {

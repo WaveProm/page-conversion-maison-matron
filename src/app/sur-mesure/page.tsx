@@ -1,4 +1,5 @@
 import { landing_metadata } from "@/lib/landing_metadata";
+import { WoodBlackWeekBanner } from "../_components/black_week_banners";
 import { ServicePage } from "../_components/service_page";
 import {
   BurlSideboard,
@@ -18,6 +19,7 @@ export const metadata = landing_metadata({
 const CustomFurniture = () => (
   <ServicePage
     path="/sur-mesure"
+    banner={<WoodBlackWeekBanner />}
     hero={{
       visual: <BurlSideboard />,
       artisan: "Artisan ébéniste",
