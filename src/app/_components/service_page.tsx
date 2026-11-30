@@ -69,7 +69,6 @@ type service_page_props = {
   services?: service_block[];
   sources: source[];
   process: {
-    anchor?: string;
     project: string;
     material: string;
     subject: string;
@@ -120,9 +119,7 @@ export const ServicePage = ({
           {asks_project && (
             <>
               <ServicesSection current={path}>
-                <SectionTitle id="services">
-                  Quel est votre projet&nbsp;?
-                </SectionTitle>
+                <SectionTitle>Quel est votre projet&nbsp;?</SectionTitle>
               </ServicesSection>
 
               <SectionSeparator />
@@ -205,61 +202,57 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <div id={process.anchor}>
-            <VisualSection action={actions}>
-              <SectionTitle id="processus">
-                L'atelier vient à vous, et c'est offert
-              </SectionTitle>
-              <div className="space-y-4 pt-4">
-                <SectionSubtitle>1. La visite chez vous</SectionSubtitle>
+          <VisualSection action={actions}>
+            <SectionTitle>L'atelier vient à vous, et c'est offert</SectionTitle>
+            <div className="space-y-4 pt-4">
+              <SectionSubtitle>1. La visite chez vous</SectionSubtitle>
+              <p>
+                Quel que soit votre projet de {process.project}, nous venons
+                d'abord en discuter avec vous.
+              </p>
+            </div>
+            <div className="space-y-4 pt-4">
+              <SectionSubtitle>
+                2. Vous choisissez, nous discutons du projet
+              </SectionSubtitle>
+              <p>
+                {process.material} doit être vu, touché et jugé sur place, dans
+                votre intérieur.
+              </p>
+              <p>
+                Nous étudions {process.subject}&nbsp;: {process.criteria}.
+              </p>
+            </div>
+            <div className="space-y-4 pt-4">
+              <SectionSubtitle>
+                3. {capitalized(process.work)} à l'atelier
+              </SectionSubtitle>
+              <p>
+                {process.workshop}, nous vous tenons informé durant tout le
+                processus.
+              </p>
+              {process.duration && (
                 <p>
-                  Quel que soit votre projet de {process.project}, nous venons
-                  d'abord en discuter avec vous.
+                  Comptez {process.duration} selon le projet&nbsp;: le temps
+                  d'un travail fait à la main.
                 </p>
-              </div>
-              <div className="space-y-4 pt-4">
-                <SectionSubtitle>
-                  2. Vous choisissez, nous discutons du projet
-                </SectionSubtitle>
-                <p>
-                  {process.material} doit être vu, touché et jugé sur place,
-                  dans votre intérieur.
-                </p>
-                <p>
-                  Nous étudions {process.subject}&nbsp;: {process.criteria}.
-                </p>
-              </div>
-              <div className="space-y-4 pt-4">
-                <SectionSubtitle>
-                  3. {capitalized(process.work)} à l'atelier
-                </SectionSubtitle>
-                <p>
-                  {process.workshop}, nous vous tenons informé durant tout le
-                  processus.
-                </p>
-                {process.duration && (
-                  <p>
-                    Comptez {process.duration} selon le projet&nbsp;: le temps
-                    d'un travail fait à la main.
-                  </p>
-                )}
-              </div>
-              <div className="space-y-4 pt-4">
-                <SectionSubtitle>
-                  4. {process.last_step} chez vous
-                </SectionSubtitle>
-                <p>
-                  Lorsque {process.ready}, nous fixons avec vous le jour et
-                  l'heure de {process.appointment}.
-                </p>
-                <p>Enfin, {process.handover}&nbsp;:</p>
-                <SectionSubtitle>
-                  Votre pièce unique, à votre image, est enfin chez vous.
-                </SectionSubtitle>
-                {process.proof}
-              </div>
-            </VisualSection>
-          </div>
+              )}
+            </div>
+            <div className="space-y-4 pt-4">
+              <SectionSubtitle>
+                4. {process.last_step} chez vous
+              </SectionSubtitle>
+              <p>
+                Lorsque {process.ready}, nous fixons avec vous le jour et
+                l'heure de {process.appointment}.
+              </p>
+              <p>Enfin, {process.handover}&nbsp;:</p>
+              <SectionSubtitle>
+                Votre pièce unique, à votre image, est enfin chez vous.
+              </SectionSubtitle>
+              {process.proof}
+            </div>
+          </VisualSection>
 
           <SectionSeparator />
 
@@ -276,7 +269,7 @@ export const ServicePage = ({
           <SectionSeparator />
 
           <ReviewsSection>
-            <SectionTitle id="avis">
+            <SectionTitle>
               Un travail parfait et une famille à votre écoute, 4,7 étoiles sur
               Google.
             </SectionTitle>
@@ -286,7 +279,7 @@ export const ServicePage = ({
 
           <BookingSection source_page={page_name_of(path)}>
             <div className="space-y-4">
-              <SectionTitle id="contact">
+              <SectionTitle>
                 Faites-vous plaisir, c'est sans engagement
               </SectionTitle>
               <Proof by="Annick" customer="cliente">
@@ -300,9 +293,7 @@ export const ServicePage = ({
               <SectionSeparator />
 
               <ServicesSection current={path}>
-                <SectionTitle id="services">
-                  Découvrez nos autres services
-                </SectionTitle>
+                <SectionTitle>Découvrez nos autres services</SectionTitle>
               </ServicesSection>
             </>
           )}

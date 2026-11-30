@@ -1,15 +1,9 @@
 import type { ReactNode } from "react";
-import type { sitelink_anchor } from "@/lib/sitelink_anchor";
 
 type typography_props = { children: ReactNode };
 
-type section_title_props = typography_props & { id?: sitelink_anchor };
-
-export const SectionTitle = ({ children, id }: section_title_props) => (
-  <h2
-    id={id}
-    className="font-display text-[30px] leading-[1.1] italic lg:text-[36px]"
-  >
+export const SectionTitle = ({ children }: typography_props) => (
+  <h2 className="font-display text-[30px] leading-[1.1] italic lg:text-[36px]">
     {children}
   </h2>
 );
