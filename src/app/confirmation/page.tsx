@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import red_sofa from "../../../public/visuals/canape-rouge-2.jpg";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 const Confirmation = () => (
   <main className="relative flex min-h-svh flex-col md:items-center md:justify-center md:px-8 md:py-12">
