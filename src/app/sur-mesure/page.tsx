@@ -7,9 +7,9 @@ import {
   TeakSideboard,
 } from "../_components/visuals";
 import {
-  WoodBlackWeekBanner,
-  WoodBlackWeekOffer,
-} from "../_components/wood_black_week_offer";
+  WoodYearEndBanner,
+  WoodYearEndOffer,
+} from "../_components/year_end_offer";
 
 export const metadata = landing_metadata({
   pathname: "/sur-mesure",
@@ -22,7 +22,7 @@ export const metadata = landing_metadata({
 const CustomFurniture = () => (
   <ServicePage
     path="/sur-mesure"
-    banner={<WoodBlackWeekBanner />}
+    banner={<WoodYearEndBanner />}
     hero={{
       visual: <BurlSideboard />,
       artisan: "Artisan ébéniste",
@@ -72,7 +72,7 @@ const CustomFurniture = () => (
       appointment: "sa livraison",
       handover: "nous livrons votre meuble et le mettons en place",
     }}
-    offer={<WoodBlackWeekOffer />}
+    offer={<WoodYearEndOffer />}
   />
 );
 

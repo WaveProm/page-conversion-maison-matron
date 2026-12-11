@@ -1,8 +1,4 @@
 import { landing_metadata } from "@/lib/landing_metadata";
-import {
-  FabricsYearEndBanner,
-  FabricsYearEndOffer,
-} from "./_components/fabrics_year_end_offer";
 import { ServicePage } from "./_components/service_page";
 import { Proof } from "./_components/verbatim";
 import {
@@ -10,6 +6,10 @@ import {
   FiveChairs,
   MaisonMatronHero,
 } from "./_components/visuals";
+import {
+  FabricsYearEndBanner,
+  FabricsYearEndOffer,
+} from "./_components/year_end_offer";
 
 export const metadata = landing_metadata({
   pathname: "/",
