@@ -4,6 +4,7 @@ import five_chairs from "../../../public/visuals/5-chaises.jpg";
 import lion_head_sofa from "../../../public/visuals/canape-lions.jpg";
 import club_armchair from "../../../public/visuals/club-armchair.jpg";
 import carpenter_poster from "../../../public/visuals/ebeniste-atelier-poster.jpg";
+import christmas_greeting from "../../../public/visuals/joyeux-noel-maison-matron.png";
 import louis_philippe_sofa from "../../../public/visuals/louis-philippe.jpg";
 import reel_poster from "../../../public/visuals/maison-matron-reel-poster.jpg";
 import sewing_beads_poster from "../../../public/visuals/sewing-beads-poster.jpg";
@@ -87,6 +88,16 @@ export const MaisonMatronReel = () => (
       src="/visuals/maison-matron-reel.mp4"
       poster={reel_poster}
       label="Des chaises en bois garnies d'un tissu bleu, puis un velours rouge à motifs floraux, sous le logo Maison Matron 1921 ; une femme en tailleur blanc assise dans un fauteuil club, avec la phrase « La Haute Couture, pour vos meubles. » ; le logo Maison Matron sur fond noir."
+    />
+  </figure>
+);
+
+export const ChristmasGreeting = () => (
+  <figure>
+    <Image
+      src={christmas_greeting}
+      alt="Sur un fond rouge vif constellé de points blancs comme une neige qui tombe, une jeune femme blonde aux yeux clos, un collier de perles au cou, serre contre sa joue un tissu damassé ivoire et or ; le logo Maison Matron 1921 en bas, au centre."
+      sizes="100vw"
     />
   </figure>
 );

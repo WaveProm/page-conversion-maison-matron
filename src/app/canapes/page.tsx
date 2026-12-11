@@ -1,11 +1,13 @@
 import { landing_metadata } from "@/lib/landing_metadata";
-import { FabricsBlackWeekBanner } from "../_components/black_week_banners";
+import {
+  FabricsYearEndBanner,
+  FabricsYearEndOffer,
+} from "../_components/fabrics_year_end_offer";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
   LionHeadSofa,
   OxbloodChesterfield,
-  ScissorsThroughLeather,
   TuftedLeatherSalon,
 } from "../_components/visuals";
 
@@ -20,7 +22,7 @@ export const metadata = landing_metadata({
 const SofaRestoration = () => (
   <ServicePage
     path="/canapes"
-    banner={<FabricsBlackWeekBanner />}
+    banner={<FabricsYearEndBanner />}
     hero={{
       visual: <TuftedLeatherSalon />,
       artisan: "Artisan tapissier",
@@ -79,10 +81,7 @@ const SofaRestoration = () => (
         </Proof>
       ),
     }}
-    offer={{
-      discount: "15\u00a0% sur tous les tissus",
-      visual: <ScissorsThroughLeather />,
-    }}
+    offer={<FabricsYearEndOffer />}
   />
 );
 

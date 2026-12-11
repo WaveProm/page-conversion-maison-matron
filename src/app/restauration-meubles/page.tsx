@@ -1,5 +1,4 @@
 import { landing_metadata } from "@/lib/landing_metadata";
-import { WoodBlackWeekBanner } from "../_components/black_week_banners";
 import { ServicePage } from "../_components/service_page";
 import { Proof } from "../_components/verbatim";
 import {
@@ -8,6 +7,10 @@ import {
   LouisPhilippeSofa,
   MarquetryChest,
 } from "../_components/visuals";
+import {
+  WoodBlackWeekBanner,
+  WoodBlackWeekOffer,
+} from "../_components/wood_black_week_offer";
 
 export const metadata = landing_metadata({
   pathname: "/restauration-meubles",
@@ -71,7 +74,7 @@ const FurnitureRestoration = () => (
       appointment: "son retour",
       handover: "nous ramenons votre meuble et le remettons en place",
     }}
-    offer={{ discount: "10\u00a0% sur le travail du bois" }}
+    offer={<WoodBlackWeekOffer />}
   />
 );
 

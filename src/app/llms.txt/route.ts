@@ -113,7 +113,7 @@ Comment contacter l'atelier ?
     - Lorsque votre projet est prêt, nous fixons avec vous le jour et l'heure de son retour.
     - Enfin, nous ramenons vos meubles, posons vos rideaux et remettons tout en place :
     - Votre pièce unique, à votre image, est enfin chez vous.
-- Black Week : 15 % sur tous les tissus, jusqu'au dimanche 6 décembre à 23 h 59
+- Maison Matron vous souhaite de belles fêtes : 15 % sur tous les tissus, jusqu'au jeudi 31 décembre à 23 h 59
 - Un travail parfait et une famille à votre écoute, 4,7 étoiles sur Google.
   - « Nous recommandons à 200 % cette entreprise familiale qui a rénové notre canapé en cuir acheté il y a 15 ans. L'assise et les dossiers s'étaient affaissés. Les travaux ont été faits dans les règles de l'art. Nous avons récupéré un canapé comme neuf. Un grand merci et bravo pour ce travail de qualité, chose rare de nos jours. » - Jean-Philippe Romand
   - « Ravie du travail réalisé, mon canapé club est redevenu magnifique. Je recommande vivement M. Matron. » - Hans Biler
