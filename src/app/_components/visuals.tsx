@@ -93,13 +93,13 @@ export const MaisonMatronReel = () => (
 );
 
 export const ChristmasGreeting = () => (
-  <figure>
-    <Image
-      src={christmas_greeting}
-      alt="Sur un fond rouge vif constellé de points blancs comme une neige qui tombe, une jeune femme blonde aux yeux clos, un collier de perles au cou, serre contre sa joue un tissu damassé ivoire et or ; le logo Maison Matron 1921 en bas, au centre."
-      sizes="100vw"
-    />
-  </figure>
+  <Image
+    src={christmas_greeting}
+    alt="Sur un fond rouge vif constellé de points blancs comme une neige qui tombe, une jeune femme blonde aux yeux clos, un collier de perles au cou, serre contre sa joue un tissu damassé ivoire et or ; le logo Maison Matron 1921 en bas, au centre."
+    fill
+    sizes="(orientation: portrait) 180vh, 100vw"
+    className="object-cover"
+  />
 );
 
 export const GenoaVelvet = () => (
