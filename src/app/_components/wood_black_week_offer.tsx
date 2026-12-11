@@ -21,9 +21,16 @@ export const WoodBlackWeekBanner = () => (
   </BlackWeekBanner>
 );
 
+const GiftsBackdrop = () => (
+  <>
+    <CurtainWrappedGifts />
+    <div aria-hidden className="absolute inset-0 bg-ink/40" />
+  </>
+);
+
 export const WoodBlackWeekOffer = () => (
   <OfferSection
-    video={<CurtainWrappedGifts />}
+    backdrop={<GiftsBackdrop />}
     action={<ServiceActions tone="paper" />}
   >
     <OfferTitle>
