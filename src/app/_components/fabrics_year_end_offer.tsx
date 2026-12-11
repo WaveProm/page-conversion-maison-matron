@@ -10,9 +10,16 @@ export const FabricsYearEndBanner = () => (
   </p>
 );
 
+const ChristmasBackdrop = () => (
+  <>
+    <ChristmasGreeting />
+    <div aria-hidden className="absolute inset-0 bg-ink/55" />
+  </>
+);
+
 export const FabricsYearEndOffer = () => (
   <OfferSection
-    backdrop={<ChristmasGreeting />}
+    backdrop={<ChristmasBackdrop />}
     action={<ServiceActions tone="paper" />}
   >
     <OfferTitle>
