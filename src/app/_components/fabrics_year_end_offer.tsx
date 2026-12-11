@@ -24,8 +24,8 @@ export const FabricsYearEndOffer = () => (
   >
     <OfferTitle>
       <span className="text-gold">
-        Maison Matron vous souhaite de belles fêtes&nbsp;: 15&nbsp;% sur tous
-        les tissus, jusqu'au jeudi 31 décembre à 23&nbsp;h&nbsp;59
+        Nous vous souhaitons de belles fêtes&nbsp;: 15&nbsp;% sur tous les
+        tissus, jusqu'au jeudi 31 décembre à 23:59
       </span>
     </OfferTitle>
   </OfferSection>
