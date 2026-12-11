@@ -1,5 +1,8 @@
 import { landing_metadata } from "@/lib/landing_metadata";
-import { FabricsBlackWeekBanner } from "./_components/black_week_banners";
+import {
+  FabricsYearEndBanner,
+  FabricsYearEndOffer,
+} from "./_components/fabrics_year_end_offer";
 import { ServicePage } from "./_components/service_page";
 import { Proof } from "./_components/verbatim";
 import {
@@ -18,7 +21,7 @@ export const metadata = landing_metadata({
 const UpholsteryDecorator = () => (
   <ServicePage
     path="/"
-    banner={<FabricsBlackWeekBanner />}
+    banner={<FabricsYearEndBanner />}
     asks_project
     hero={{
       visual: <MaisonMatronHero />,
@@ -60,7 +63,7 @@ const UpholsteryDecorator = () => (
       handover:
         "nous ramenons vos meubles, posons vos rideaux et remettons tout en place",
     }}
-    offer={{ discount: "15 % sur tous les tissus" }}
+    offer={<FabricsYearEndOffer />}
   />
 );
 

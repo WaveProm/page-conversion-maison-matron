@@ -1,5 +1,4 @@
 import { landing_metadata } from "@/lib/landing_metadata";
-import { WoodBlackWeekBanner } from "../_components/black_week_banners";
 import { ServicePage } from "../_components/service_page";
 import {
   BurlSideboard,
@@ -7,6 +6,10 @@ import {
   FiveChairs,
   TeakSideboard,
 } from "../_components/visuals";
+import {
+  WoodBlackWeekBanner,
+  WoodBlackWeekOffer,
+} from "../_components/wood_black_week_offer";
 
 export const metadata = landing_metadata({
   pathname: "/sur-mesure",
@@ -69,7 +72,7 @@ const CustomFurniture = () => (
       appointment: "sa livraison",
       handover: "nous livrons votre meuble et le mettons en place",
     }}
-    offer={{ discount: "10\u00a0% sur le travail du bois" }}
+    offer={<WoodBlackWeekOffer />}
   />
 );
 

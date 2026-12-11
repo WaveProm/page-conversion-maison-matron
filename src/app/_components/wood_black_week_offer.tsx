@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { OfferSection, OfferTitle } from "./offer_section";
+import { ServiceActions } from "./service_actions";
+import { CurtainWrappedGifts } from "./visuals";
 
 type banner_props = { children: ReactNode };
 
@@ -12,14 +15,20 @@ const Discount = ({ children }: banner_props) => (
   <strong className="font-bold text-offer">{children}</strong>
 );
 
-export const FabricsBlackWeekBanner = () => (
-  <BlackWeekBanner>
-    BLACK WEEK&nbsp;: <Discount>-15%</Discount> sur les tissus
-  </BlackWeekBanner>
-);
-
 export const WoodBlackWeekBanner = () => (
   <BlackWeekBanner>
     BLACK WEEK&nbsp;: <Discount>-10%</Discount> sur le travail du bois
   </BlackWeekBanner>
+);
+
+export const WoodBlackWeekOffer = () => (
+  <OfferSection
+    video={<CurtainWrappedGifts />}
+    action={<ServiceActions tone="paper" />}
+  >
+    <OfferTitle>
+      Black Week&nbsp;: 10&nbsp;% sur le travail du bois, jusqu'au dimanche 6
+      décembre à 23&nbsp;h&nbsp;59
+    </OfferTitle>
+  </OfferSection>
 );

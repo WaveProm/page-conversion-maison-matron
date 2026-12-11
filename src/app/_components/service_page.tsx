@@ -5,9 +5,7 @@ import { structured_data_json } from "@/lib/structured_data";
 import { capitalized } from "@/lib/utils";
 import { BookingSection } from "./booking_section";
 import { BulletList } from "./bullet_list";
-import { CallToActionDetail } from "./call_to_action";
 import { CenteredSection } from "./centered_section";
-import { ExpertiseActions } from "./expertise_actions";
 import { FabricsSection } from "./fabrics_section";
 import { Footer } from "./footer";
 import { HeritageSection } from "./heritage_section";
@@ -19,23 +17,15 @@ import {
   HeroQuote,
   HeroTitle,
 } from "./hero";
-import { OfferSection, OfferTitle } from "./offer_section";
 import { ReviewsSection } from "./reviews_section";
 import { SectionSeparator } from "./section_separator";
+import { ServiceActions } from "./service_actions";
 import { ServicesSection } from "./services_section";
 import { SectionSubtitle, SectionTitle } from "./typography";
 import { Proof, Verbatim } from "./verbatim";
 import { VisualSection } from "./visual_section";
-import { CurtainWrappedGifts, RedTreePrint } from "./visuals";
+import { RedTreePrint } from "./visuals";
 import { Watermarked } from "./watermarked";
-
-type actions_props = { tone: "paper" | "secondary" };
-
-const Actions = ({ tone }: actions_props) => (
-  <ExpertiseActions tone={tone}>
-    <CallToActionDetail>Zéro engagement</CallToActionDetail>
-  </ExpertiseActions>
-);
 
 type service_block = {
   title: string;
@@ -83,7 +73,7 @@ type service_page_props = {
     handover: string;
     proof?: ReactNode;
   };
-  offer: { discount: string; visual?: ReactNode };
+  offer: ReactNode;
 };
 
 export const ServicePage = ({
@@ -97,8 +87,8 @@ export const ServicePage = ({
   process,
   offer,
 }: service_page_props) => {
-  const paper_actions = <Actions tone="paper" />;
-  const actions = <Actions tone="secondary" />;
+  const paper_actions = <ServiceActions tone="paper" />;
+  const actions = <ServiceActions tone="secondary" />;
 
   return (
     <main className="max-md:[--copy-margin:0px] max-md:[--copy-padding:0.75rem]">
@@ -259,15 +249,7 @@ export const ServicePage = ({
 
           <SectionSeparator />
 
-          <OfferSection
-            video={offer.visual ?? <CurtainWrappedGifts />}
-            action={paper_actions}
-          >
-            <OfferTitle>
-              Black Week&nbsp;: {offer.discount}, jusqu'au dimanche 6 décembre à
-              23&nbsp;h&nbsp;59
-            </OfferTitle>
-          </OfferSection>
+          {offer}
 
           <SectionSeparator />
 
