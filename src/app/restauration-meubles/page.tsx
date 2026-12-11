@@ -8,9 +8,9 @@ import {
   MarquetryChest,
 } from "../_components/visuals";
 import {
-  WoodBlackWeekBanner,
-  WoodBlackWeekOffer,
-} from "../_components/wood_black_week_offer";
+  WoodYearEndBanner,
+  WoodYearEndOffer,
+} from "../_components/year_end_offer";
 
 export const metadata = landing_metadata({
   pathname: "/restauration-meubles",
@@ -23,7 +23,7 @@ export const metadata = landing_metadata({
 const FurnitureRestoration = () => (
   <ServicePage
     path="/restauration-meubles"
-    banner={<WoodBlackWeekBanner />}
+    banner={<WoodYearEndBanner />}
     hero={{
       visual: <MarquetryChest />,
       artisan: "Artisan ébéniste",
@@ -74,7 +74,7 @@ const FurnitureRestoration = () => (
       appointment: "son retour",
       handover: "nous ramenons votre meuble et le remettons en place",
     }}
-    offer={<WoodBlackWeekOffer />}
+    offer={<WoodYearEndOffer />}
   />
 );
 
